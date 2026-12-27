@@ -1,15 +1,8 @@
 <h1 align="center">From Glimpses to Worlds:<br>Online Evolving Agentic 4D Visual Intelligence for Complex Object Interaction</h1>
 
-<p align="center">
-  <a href="#setup">Setup</a> ·
-  <a href="#dataset">Dataset</a> ·
-  <a href="#run-the-baselines">Run the baselines</a> ·
-  <a href="#evaluation">Evaluation</a>
-</p>
+**Omni4D-Evolve** is a benchmark for studying how agents improve at 4D reconstruction as they encounter new scenes. It comprises 62 monocular videos of complex object interactions. From sparse observations, an agent must reconstruct the 3D scene over time, including fast motions and changes in object state that may occur between sampled frames.
 
-Can a coding agent learn from reconstructing one scene and use that experience to reconstruct the next? **Omni4D-Evolve** tests this across 62 videos of object interactions. Given a single camera view, the agent writes a program that reconstructs the scene and its motion over time.
-
-The agent processes 22 training videos in sequence. We freeze its policy at four points and evaluate each checkpoint on the same 40 held-out videos. This lets us measure whether gains on new scenes persist as the agent learns.
+To measure how well experience transfers across scenes, we update the agent’s policy over 22 training videos and evaluate it on the same 40 held-out videos before training and after 7, 15, and 22 videos.
 
 This repository contains the benchmark and two baselines. The paper also introduces EAGER4D, whose implementation is not included here.
 
