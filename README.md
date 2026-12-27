@@ -116,6 +116,8 @@ Evaluation results are saved in `$run/scores/`.
 
 ## Metrics
 
+### Reconstruction metrics
+
 Omni4D-Evolve evaluates video similarity, motion and physical plausibility. At each checkpoint, we compute FVD over all 40 test videos and score Dynamic IoU and GeoPhys DINOv3 per scene.
 
 | Metric | What it measures | File | Key |
@@ -126,7 +128,18 @@ Omni4D-Evolve evaluates video similarity, motion and physical plausibility. At e
 
 For Tables 2 and 3, we convert FVD to a higher-is-better score: `bounded_utility = 2155.4597 / (2155.4597 + FVD)`.
 
-With all four checkpoints (A0, A7, A15, A22), `paper_rsi.csv` reports terminal advantage, average advantage, plasticity and stability for each metric.
+### RSI metrics
+
+For each reconstruction metric, we evaluate A0, A7, A15 and A22 on the same 40 test scenes. The four statistics below correspond to Eqs. (4)–(7) and are saved in `scores/paper_rsi.csv`.
+
+| Metric | Definition | CSV column |
+| --- | --- | --- |
+| Terminal advantage ↑ | Score at A22 minus the score at A0 | `terminal_advantage` |
+| Average advantage ↑ | Mean gain over A0 at A7, A15 and A22 | `average_advantage` |
+| Plasticity ↑ | Mean of `max(Δ, 0)` over consecutive checkpoints | `plasticity` |
+| Stability ↑ | Mean of `min(Δ, 0)` over consecutive checkpoints. Zero indicates no regression. | `stability` |
+
+Δ is the new score minus the previous score. For Dynamic IoU and GeoPhys DINOv3, we compute changes per scene before averaging. For FVD, we use the bounded utility of the full test set.
 
 ## Repository layout
 
