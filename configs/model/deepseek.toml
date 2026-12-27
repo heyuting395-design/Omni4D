@@ -1,0 +1,14 @@
+[model]
+name = "deepseek-flash"
+effort = "high"
+backend = "local"
+api_base_env = "DEEPSEEK_BASE_URL"
+api_key_env = "DEEPSEEK_API_KEY"
+gpu = "0"
+evaluation_gpu = "0"
+python = "python"
+scorer_python = "python"
+blender = "blender"
+
+[model.judge]
+enabled = false

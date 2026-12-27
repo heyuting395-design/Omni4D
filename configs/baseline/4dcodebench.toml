@@ -1,0 +1,21 @@
+[baseline]
+name = "4dcodebench"
+candidate_budget = 1
+width = 1
+refine = 0
+learning_rounds = 1
+feedback_metric = "semantic_dinov3"
+success_threshold = 0.8
+max_completed_reconstructions = 3
+timeout_sec = 21600
+score_timeout_sec = 14400
+checkpoints = [0]
+visual_self_evaluation = true
+agent_qa = true
+# Enable only when collecting independent A0 reconstructions of evolution videos.
+training_control = false
+
+[baseline.fvd]
+enabled = true
+checkpoint = "i3d/i3d_torchscript.pt"
+device = "cuda"

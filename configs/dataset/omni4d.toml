@@ -1,0 +1,7 @@
+[dataset]
+root = "../omni4d_dataset"
+root_env = "OMNI4D_DATA_ROOT"
+manifest = "manifests/split.json"
+checkpoints = "${OMNI4D_CHECKPOINTS}"
+catalog = "manifests/catalog.json"
+require_full_catalog = true

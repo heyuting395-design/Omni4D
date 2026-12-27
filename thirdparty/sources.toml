@@ -1,0 +1,9 @@
+["4dcodebench"]
+url = "https://github.com/4DCodeBench/4DCodeBench.git"
+revision = "6c466be34107d7f388f30f97bf059b68ba1a21b0"
+paths = ["checker/", "config/", "scorer/", "visualizer/", "harness/", "scripts/", "environment.yml", "README.md", "LICENSE", "LICENSE.md", "LICENSE.txt", "NOTICE"]
+
+[dreamrsi]
+url = "https://github.com/google-research/dream-rsi.git"
+revision = "8ec35bd2538220517ce1bfca4282db21b8c518db"
+paths = ["dream_rsi/", "pyproject.toml", "README.md", "LICENSE", "NOTICE"]

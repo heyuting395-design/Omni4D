@@ -1,0 +1,1568 @@
+{
+  "schema_version": 1,
+  "categories": {
+    "Motion": [
+      "1/1",
+      "1/2",
+      "1/3",
+      "1/4",
+      "1/5",
+      "1/6",
+      "1/7",
+      "1/8",
+      "1/9",
+      "1/10",
+      "1/11",
+      "1/12",
+      "1/13",
+      "1/14",
+      "1/15",
+      "1/16",
+      "1/17",
+      "1/18",
+      "1/19",
+      "1/20",
+      "1/21",
+      "1/22",
+      "1/23",
+      "1/24",
+      "1/25",
+      "1/26",
+      "1/27",
+      "1/28"
+    ],
+    "Spatial": [
+      "2/1",
+      "2/2",
+      "2/3",
+      "2/4",
+      "2/5",
+      "2/6",
+      "2/7",
+      "2/8",
+      "2/9",
+      "2/10",
+      "2/11",
+      "2/12",
+      "2/13",
+      "2/14",
+      "2/15",
+      "2/16",
+      "2/17",
+      "2/18",
+      "2/19",
+      "2/20",
+      "2/21",
+      "2/22"
+    ],
+    "Perceptual": [
+      "3/1",
+      "3/2",
+      "3/3",
+      "3/4",
+      "3/5",
+      "3/6",
+      "3/7",
+      "3/8",
+      "3/9",
+      "3/10",
+      "3/11",
+      "3/12"
+    ]
+  },
+  "layout": {
+    "video": "{video_id}.mp4",
+    "annotation": "{category_id}/annotations/{clip_id}"
+  },
+  "split_policy": "Fixed paper protocol: 22 ordered evolution scenes and 40 held-out test scenes; no validation split.",
+  "release": "omni4d_dataset",
+  "videos": [
+    {
+      "video_id": "1/1",
+      "category": "Motion",
+      "split": "train",
+      "evolution_step": 1,
+      "checkpoint_after": "A1",
+      "description": "Robot end effector moving over a fixed array",
+      "video_sha256": "7f6156a07b3f96c9a68d767ba5e8c1f8214a88af19a9698b15c00ad74af38a52",
+      "source_group": "clip:c346ced4a1de5b3d31aa",
+      "source_group_basis": "delivery_source_clip",
+      "qa_sha256": "4fc2be6d190efca15c6625e3d6d17ca2e83c2458b37b0b6a0a084fb10eee71d0",
+      "mask_sha256": "b6e0e2bd70e27a122a776b30936167a977d11c4aeacc353d7cc22c6d3575cc51",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        350,
+        1080,
+        1920
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 4,
+      "qa_excluded_questions": {
+        "deleted": 2,
+        "reference_unobservable": 1
+      }
+    },
+    {
+      "video_id": "1/2",
+      "category": "Motion",
+      "split": "train",
+      "evolution_step": 2,
+      "checkpoint_after": "A2",
+      "description": "Flame and transient fireball near a robot",
+      "video_sha256": "ebaea852b3bef106b21ea2d55bcab0c3babe9ec4a9478c0a5b851a628593bafc",
+      "source_group": "online:-aXW1TFg_EA",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "144d21050d0e5ec8c5e16dbbcb0b8f17bfcc80ad6155a42d659b0d54f74c6024",
+      "mask_sha256": "a8d47396f515f091e6790bee22727a090fe874c688492eb3a90aec4c7224709f",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        210,
+        1080,
+        1440
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 5,
+      "qa_excluded_questions": {
+        "reference_unobservable": 1,
+        "deleted": 1
+      }
+    },
+    {
+      "video_id": "1/3",
+      "category": "Motion",
+      "split": "train",
+      "evolution_step": 3,
+      "checkpoint_after": "A3",
+      "description": "Robot-arm joint and end-effector motion",
+      "video_sha256": "50d8b9bf9d2496e8f4c6c05af9abecaf7ddcacf58081e664213386ccf0493dcd",
+      "source_group": "online:61veUsyCMpQ",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "df6318df622111dc058c6d163435c863b632d82fc4e884f68874646d73d6b52a",
+      "mask_sha256": "d502cf032b5ce2d2faf9d2b9ef6455073ca70fc7fae4a6d3bfbd7d35a3cbe626",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        330,
+        1080,
+        1920
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 5,
+      "qa_excluded_questions": {
+        "reference_unobservable": 1,
+        "deleted": 1
+      }
+    },
+    {
+      "video_id": "1/4",
+      "category": "Motion",
+      "split": "train",
+      "evolution_step": 4,
+      "checkpoint_after": "A4",
+      "description": "Robot arm changing pose while carrying an object",
+      "video_sha256": "301f112950234197bb4a3d6de70ddef5446c7e6a03c4c171e47f975b03767ad7",
+      "source_group": "online:v46QP55NLrw",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "834bd40b2094ec9af05455233e87ae8483c021765da0b64d69f44d9e19eb96f7",
+      "mask_sha256": "22c17edd00afde8e4bc81bc133e20cfe5e1476c43b920f6b3c34b1f9390a7b65",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        300,
+        480,
+        720
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 0,
+      "qa_excluded_questions": {
+        "deleted": 7
+      }
+    },
+    {
+      "video_id": "1/5",
+      "category": "Motion",
+      "split": "train",
+      "evolution_step": 5,
+      "checkpoint_after": "A5",
+      "description": "Candle extinguishing and smoke filaments",
+      "video_sha256": "dc1320f829bfc69cd6e97466e790ad9ea582dfd6ae3b925fc6ca5ea16505c614",
+      "source_group": "clip:6fad6241bd6665f779af",
+      "source_group_basis": "delivery_source_clip",
+      "qa_sha256": "5fe2112cbb3d625cf1192836c719eec78dae23b526d674e0e4c79bac6c36fa24",
+      "mask_sha256": "6bd124f759dc9292e58c4f5dfb3cc409421a8c1b4773938eeb64c4d9dd0f9b55",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        114,
+        1080,
+        1920
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 5,
+      "qa_excluded_questions": {
+        "deleted": 2
+      }
+    },
+    {
+      "video_id": "1/6",
+      "category": "Motion",
+      "split": "train",
+      "evolution_step": 6,
+      "checkpoint_after": "A6",
+      "description": "Tennis balls contacting an elastic racket face",
+      "video_sha256": "14acf40b572dd8ab3278a9ba1149b39d0e8a437b1d5145168d45d4b7be5331ea",
+      "source_group": "clip:ba3151120e5f8a665792",
+      "source_group_basis": "delivery_source_clip",
+      "qa_sha256": "074b197905d659b57c7808b92701ffd7e4c9424dc0c9beb973930d221e9c5eaf",
+      "mask_sha256": "a8ce7432af1b17a467b4b2283e69fa8de45e6ee0919855d31b2c8e2e3ea4ca33",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        244,
+        720,
+        1280
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 7,
+      "qa_excluded_questions": {}
+    },
+    {
+      "video_id": "1/7",
+      "category": "Motion",
+      "split": "train",
+      "evolution_step": 7,
+      "checkpoint_after": "A7",
+      "description": "Sequential toppling along a curved domino chain",
+      "video_sha256": "d4fd68b097075c115f7106e7ff5af40d4615ff6f58cb9c28732ec8eda0166461",
+      "source_group": "clip:5621cc82e012fd23096d",
+      "source_group_basis": "delivery_source_clip",
+      "qa_sha256": "0ab14a858df9d38dd270e1358ddb9b7aab42dda1c6b12e721c6ce469631d4e8e",
+      "mask_sha256": "5b2b964899777cf250907a9b9476eb2b439864177f857e7d42e8c8be0fd61bc8",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        160,
+        720,
+        1280
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 5,
+      "qa_excluded_questions": {
+        "deleted": 2
+      }
+    },
+    {
+      "video_id": "2/1",
+      "category": "Spatial",
+      "split": "train",
+      "evolution_step": 8,
+      "checkpoint_after": "A8",
+      "description": "Phase changes among multiple pendulum balls",
+      "video_sha256": "ffade7d4017d820001e3971a6f43dfe0c330513906ca84898fa413c724eddfbe",
+      "source_group": "clip:1cd9d0db636936279d72",
+      "source_group_basis": "delivery_source_clip",
+      "qa_sha256": "c5b13b02e37cee4339c6d2806a46b10f11526dac97f1e8bdcdb28fb5823e77d4",
+      "mask_sha256": "a26fd1b709531fbb0c62ea9d361e34c69365ab24a46acea9476493c0aac94799",
+      "qa_count": 3,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        76,
+        480,
+        852
+      ],
+      "qa_reviewed_questions": 3,
+      "qa_scored_questions": 3,
+      "qa_excluded_questions": {}
+    },
+    {
+      "video_id": "2/2",
+      "category": "Spatial",
+      "split": "train",
+      "evolution_step": 9,
+      "checkpoint_after": "A9",
+      "description": "Liquid jet and free surface inside a container",
+      "video_sha256": "0358d58b291a05d2308b28818b747a6f5630b7d432cc0463b60a617079b0ef7d",
+      "source_group": "clip:910f9579f3e2090b7c0a",
+      "source_group_basis": "delivery_source_clip",
+      "qa_sha256": "22486b1b16d1d63f4b646b213bde633439550d03bd904c4d098a40999c0c5082",
+      "mask_sha256": "ad21264e25453ddebb122d6746b59dbe2c4d4866bafe2243d2e35f2d5439d94c",
+      "qa_count": 6,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        162,
+        480,
+        640
+      ],
+      "qa_reviewed_questions": 6,
+      "qa_scored_questions": 3,
+      "qa_excluded_questions": {
+        "deleted": 3
+      }
+    },
+    {
+      "video_id": "2/3",
+      "category": "Spatial",
+      "split": "train",
+      "evolution_step": 10,
+      "checkpoint_after": "A10",
+      "description": "Coating and dripping on a cake surface",
+      "video_sha256": "b344583d3db38b174d6cc9fb9dd5c0de75a302cda9783a1a219ec82d5a7fe368",
+      "source_group": "online:z-O0LgRVnic",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "951588e305a42b325d2b73bf1a2ab332fc2f279e0d453572acfb825f003ba063",
+      "mask_sha256": "d15a53e7f944f26a25a514e51f41563c23e46345c2a1d7c923f63286cd0e5911",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        120,
+        1080,
+        1920
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 7,
+      "qa_excluded_questions": {}
+    },
+    {
+      "video_id": "2/4",
+      "category": "Spatial",
+      "split": "train",
+      "evolution_step": 11,
+      "checkpoint_after": "A11",
+      "description": "Eggshell fracture and spreading contents",
+      "video_sha256": "c752e6080d58b5b9598560034b386d3233834c772dd9722e14c4e1aa5e7d9d90",
+      "source_group": "online:BV137411B7mB",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "25f1356f6fb9e7401db4cf295a596744dc44707377895becbcac4ff49dd83553",
+      "mask_sha256": "ade9e0ce84a00fa4e639b4cfbf466e0fd1cc25348d46618f812285b91192eff1",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        143,
+        1080,
+        1920
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 7,
+      "qa_excluded_questions": {}
+    },
+    {
+      "video_id": "2/5",
+      "category": "Spatial",
+      "split": "train",
+      "evolution_step": 12,
+      "checkpoint_after": "A12",
+      "description": "Cup filling, bubbles, and a transient liquid surface",
+      "video_sha256": "b6aacb0318fe3e308b13a8e785c0fd4146a199936ebf4ed7ae09341434afe0a3",
+      "source_group": "online:2UqWJGSNAkM",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "fb0f36d972fa28b0dbb01ea475cd7224469168086dc0835ceefb7a08c4e5da81",
+      "mask_sha256": "53e7a1506e4cd252c49050f1f6b376d2006b5c3da6d86905fac6b3ddb1fc54d7",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        175,
+        1080,
+        1920
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 4,
+      "qa_excluded_questions": {
+        "deleted": 3
+      }
+    },
+    {
+      "video_id": "2/6",
+      "category": "Spatial",
+      "split": "train",
+      "evolution_step": 13,
+      "checkpoint_after": "A13",
+      "description": "Localized flame and transient appearance changes",
+      "video_sha256": "ef45f3781063dd4af4ba8a073adc20ef066c1ce94346eccb598634f71fe04051",
+      "source_group": "online:Rdom0P1oDLg",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "7366d958e57107a6080fde9ece06fe734deefaf323c7b0f49b5f31f1c2f6cf16",
+      "mask_sha256": "0f9d8a5fbe53831030ad35bae7edf416d3dcedbac3924521d2615f184618344b",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        105,
+        1080,
+        1920
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 5,
+      "qa_excluded_questions": {
+        "reference_unobservable": 1,
+        "deleted": 1
+      }
+    },
+    {
+      "video_id": "2/7",
+      "category": "Spatial",
+      "split": "train",
+      "evolution_step": 14,
+      "checkpoint_after": "A14",
+      "description": "Multiple balls traveling along curved tracks",
+      "video_sha256": "ea27db03537ed30dad15a5b327063a0d35d1b9778ce6407e189629e17e0f9cfe",
+      "source_group": "clip:1de7b087003c0f53c22f",
+      "source_group_basis": "delivery_source_clip",
+      "qa_sha256": "e3f3c2a9b4bfbd1f3d203499be9d4400ec8be998061ed3ca9d4d6996d3891ce5",
+      "mask_sha256": "7fbacc1dcb3a7573790acf83030516c0966ee119d47959ebc3ab0979123e1fd7",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        157,
+        720,
+        1280
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 4,
+      "qa_excluded_questions": {
+        "deleted": 3
+      }
+    },
+    {
+      "video_id": "2/8",
+      "category": "Spatial",
+      "split": "train",
+      "evolution_step": 15,
+      "checkpoint_after": "A15",
+      "description": "Dominoes and a chain-reaction mechanism",
+      "video_sha256": "763f356995a3a4650c4a008689d27396b59323e93eb0743641cebd05aaa4057c",
+      "source_group": "clip:905315528e752de8b130",
+      "source_group_basis": "delivery_source_clip",
+      "qa_sha256": "2f9e94410a35209f4c6ebaa838f6bdf7560195cccb5159007cdb4bb8a618577e",
+      "mask_sha256": "63ad081cc06dbcc0cef73dff6f14e00f0a7d25db693b6222bc73a5b72f474fa7",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        120,
+        720,
+        1280
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 5,
+      "qa_excluded_questions": {
+        "deleted": 2
+      }
+    },
+    {
+      "video_id": "3/1",
+      "category": "Perceptual",
+      "split": "train",
+      "evolution_step": 16,
+      "checkpoint_after": "A16",
+      "description": "Basketball passing through a flexible net",
+      "video_sha256": "19850727765b10b9b769137acea6303e410a5e3423754bc0658dd14f04099a8b",
+      "source_group": "online:Hl2CXbGkvFk",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "e4705996fc46bb492efe873ebd51a56dadd452c8fc7328dcdbdf8f1c73f25b12",
+      "mask_sha256": "1bed4ddb7587fd51e686eb8722efcae1a9cb6d673a4b32acafe3c19a439ded85",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        180,
+        1024,
+        2048
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 6,
+      "qa_excluded_questions": {
+        "deleted": 1
+      }
+    },
+    {
+      "video_id": "3/2",
+      "category": "Perceptual",
+      "split": "train",
+      "evolution_step": 17,
+      "checkpoint_after": "A17",
+      "description": "Collapse of repeated block-shaped components",
+      "video_sha256": "5b00d68027f3a4425ec023ca36bc85c3faab54694dfe34a8f27ddc2fa31f26f7",
+      "source_group": "online:BV15K4y1t7tf",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "de1265ec3e855b1201edc87591b5843740906d568173b774f506ad5e0a1d842d",
+      "mask_sha256": "5c831779dc3c7da0fdd69ee6a1c9cd53e0891055f786d25ed3cb383a1bb2f2b6",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        189,
+        480,
+        852
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 5,
+      "qa_excluded_questions": {
+        "deleted": 2
+      }
+    },
+    {
+      "video_id": "3/3",
+      "category": "Perceptual",
+      "split": "train",
+      "evolution_step": 18,
+      "checkpoint_after": "A18",
+      "description": "Temporal interaction between a moving mechanism and a ball",
+      "video_sha256": "c39c99fd650f32c5aed9cd2f3324512fe507066047b45a620643bf450c88ab75",
+      "source_group": "clip:8faab4870dfe51fcbc8a",
+      "source_group_basis": "delivery_source_clip",
+      "qa_sha256": "f91e2d505816396fef145cf8c949fca357da0be9d592c9e1fe3f12b2eb557e94",
+      "mask_sha256": "3adc68c54b5fcb70f51674b48d91514a44d15a06408788eee1bbc906e2af242d",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        180,
+        480,
+        846
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 7,
+      "qa_excluded_questions": {}
+    },
+    {
+      "video_id": "3/4",
+      "category": "Perceptual",
+      "split": "train",
+      "evolution_step": 19,
+      "checkpoint_after": "A19",
+      "description": "Falling chain of small balls and discrete accumulation",
+      "video_sha256": "aad8bb934af9a592bc759056e22eb948d8b3ed59755654f75359cf0fddf78625",
+      "source_group": "online:BV1vW411V7Kx",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "4fd0fb5a3ea29990256c481b280a407f149f360a2f401b364f100245e53e4d88",
+      "mask_sha256": "29552cadb21eafd2bf21e59f0bc80f2700f788e7591e87d8d9b891030d0b1c8e",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        104,
+        480,
+        852
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 5,
+      "qa_excluded_questions": {
+        "deleted": 2
+      }
+    },
+    {
+      "video_id": "3/5",
+      "category": "Perceptual",
+      "split": "train",
+      "evolution_step": 20,
+      "checkpoint_after": "A20",
+      "description": "Articulated fingers enclosing and carrying an object",
+      "video_sha256": "f7253309d09984be4780e2f415678bdb279a096846a9aa6528eeeff96f7b0279",
+      "source_group": "online:5pdQIzhKhbs",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "2b4adbde243aa80891096df8fb73e23ab3b02de72b9253289bd395dfd91dd542",
+      "mask_sha256": "8f2cd85a71740e3619601e264689642ea4db86dda833403c54e0921e670d44d0",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        189,
+        360,
+        640
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 1,
+      "qa_excluded_questions": {
+        "deleted": 6
+      }
+    },
+    {
+      "video_id": "3/6",
+      "category": "Perceptual",
+      "split": "train",
+      "evolution_step": 21,
+      "checkpoint_after": "A21",
+      "description": "Small ball moving inside a closed arena",
+      "video_sha256": "73768a183dda63cd0ba3e856110cd51b36a8c957dbca0128e531ea68bb0df6f9",
+      "source_group": "online:TehwfWPj4bo",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "7bf8341737a200009dccf2142861a3fba0181f83fb98be7b4296c124c166389d",
+      "mask_sha256": "b5b21bcc14dc8208a25d8ebbc54f61c70cb970cbb043b1a0f6f1564140351624",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        175,
+        1080,
+        1920
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 7,
+      "qa_excluded_questions": {}
+    },
+    {
+      "video_id": "3/7",
+      "category": "Perceptual",
+      "split": "train",
+      "evolution_step": 22,
+      "checkpoint_after": "A22",
+      "description": "Dart arriving at and remaining fixed to a target",
+      "video_sha256": "8d85f23b6b8b464017bde071894e623a32ce2df73b9f8f04f3fc02235863bf57",
+      "source_group": "clip:aa13402cd1442d9b29a2",
+      "source_group_basis": "delivery_source_clip",
+      "qa_sha256": "3e2ceca1f41ec917a6a8b309607b016decf794f3d54af66ea00c42548cd00d70",
+      "mask_sha256": "b519c32c1735073940e68aeb296e67b6ce14e5aed5db79ea42d5e5798e9f2ae8",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        120,
+        720,
+        1280
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 6,
+      "qa_excluded_questions": {
+        "deleted": 1
+      }
+    },
+    {
+      "video_id": "1/8",
+      "category": "Motion",
+      "video_sha256": "5e19f54bb5f773a4e459ed457d5dc72a014da26e87d1415c8f45691b681e3ea0",
+      "source_group": "online:1JjDcn8fHO0",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "ffc4f242f5fa91cba464f35ea4940676e9210ccb38750588987d6326f83c2ede",
+      "mask_sha256": "7271403fd1a30584f12c3fac79790336f9f6eb22487a401aaf0e6b3e2c6b018b",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        300,
+        1080,
+        1920
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 4,
+      "qa_excluded_questions": {
+        "reference_unobservable": 1,
+        "deleted": 2
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "1/9",
+      "category": "Motion",
+      "video_sha256": "6f51f0d363276536f5f7f136f50fbf12dc6fc32323c007f1a8740f8c367f10ff",
+      "source_group": "online:2ZfRyml4RGI",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "6a0cad1074cdb7da2fac6dc1a5eba7ebdc061a0a159d36fe6c76751b2bab602a",
+      "mask_sha256": "39af5bd6039809ea5a4c4f8d8ebcd333a3cdb00635bc6a90178ca2b6ddb966f4",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        315,
+        360,
+        640
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 5,
+      "qa_excluded_questions": {
+        "deleted": 2
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "1/10",
+      "category": "Motion",
+      "video_sha256": "568b88316299b7495d25d618913b565bc049bc760bbb35e253fcc259cf896c9e",
+      "source_group": "online:3IX_G4_nO3E",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "ca8836a98ec8b4c2d85835a03528dc615c963d0e08618f6480252978cb3d8d81",
+      "mask_sha256": "885f9e8366854ff6b4515037aca8bf8056b80fb9038ed15ef5c16749f472fc47",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        534,
+        1080,
+        1920
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 5,
+      "qa_excluded_questions": {
+        "deleted": 2
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "1/11",
+      "category": "Motion",
+      "video_sha256": "c66e1b2d2b0f46b2ad2595248fbae8d4fa27cd1ba50960f68deed7c69a060c45",
+      "source_group": "online:68cYCy1QhnA",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "046d11e2a78b63adf18d05a61327b658cd202831cb4265919bc9d84eda6ce928",
+      "mask_sha256": "34ad8b016741674aae51404f4454d70269b741dbc1e6664f5e2e3d0e196c0f95",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        350,
+        1080,
+        1440
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 4,
+      "qa_excluded_questions": {
+        "deleted": 2,
+        "reference_unobservable": 1
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "1/12",
+      "category": "Motion",
+      "video_sha256": "bdc93bc66b321abc1889978f046b716d12cb4617797f546e820e2226898c411c",
+      "source_group": "clip:338a1242552cc2584dc6",
+      "source_group_basis": "delivery_source_clip",
+      "qa_sha256": "0c3f25fbc0f3bb87337b95a4e37060791418c9a8c5826cca8d8c8af283884829",
+      "mask_sha256": "5c05cd62400052802ba86804d709b4b1f2414d42694b49bd948d43d620d10fb5",
+      "qa_count": 6,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        74,
+        1080,
+        1920
+      ],
+      "qa_reviewed_questions": 6,
+      "qa_scored_questions": 4,
+      "qa_excluded_questions": {
+        "deleted": 2
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "1/13",
+      "category": "Motion",
+      "video_sha256": "cf192f2ef57c15c1f1db06741d5094a4baff7ac733fdf7ae614b188e81bd3035",
+      "source_group": "online:iodro_YKvng",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "d44e4367c81aecc0708e90cdc46b8609d8ed554e0fbdb6eba58b6e10bfcab52f",
+      "mask_sha256": "7a22be4861d9005b653bc4b3cd71ada1c31efa5b488b90030c3536eb4b5b3eda",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        250,
+        1080,
+        1920
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 5,
+      "qa_excluded_questions": {
+        "deleted": 2
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "1/14",
+      "category": "Motion",
+      "video_sha256": "f3305b89ebd88506197ebdda5afad176a53b04c04e263505e0b48df845c108e3",
+      "source_group": "online:BV1h2uC6AEzY",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "d0f0b69bf72a98d7a8be0b2d76ad3b2ff2e24776b28ebeca88823deeae91faea",
+      "mask_sha256": "d9e71c4caea93e47558eccc36e21b55714f6159af00567ebc557391f6f523607",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        300,
+        480,
+        852
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 5,
+      "qa_excluded_questions": {
+        "reference_unobservable": 2
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "1/15",
+      "category": "Motion",
+      "video_sha256": "4f0110ace096498ff56b61bd704c9d7aa24842384deb9173146cc7904ae192e8",
+      "source_group": "online:BV1VekMBnEzK",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "9d1dd30d01d540ba0c55f9d766d122401a9ddf7aa49c57f7b5ffd7daf83d2676",
+      "mask_sha256": "b67b2595b65f615385629ed264a7cdf6f3326ab4222e8842bba4e4e68346cd62",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        240,
+        480,
+        852
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 5,
+      "qa_excluded_questions": {
+        "deleted": 2
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "1/16",
+      "category": "Motion",
+      "video_sha256": "b85392c015286c4950ea8769f8c6d1af9e659e10ea9438988458b7519ac312f0",
+      "source_group": "online:dmXPryj71Eg",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "223201112b581785cd1a059e2562cab4f22e68b9d9f4d87820355dcf4fc355fa",
+      "mask_sha256": "275eca2be24af1d94a6acb63b63ef42c2e2823ed0a8a027d3033bb62d6b2dc49",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        300,
+        1080,
+        1920
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 5,
+      "qa_excluded_questions": {
+        "reference_unobservable": 1,
+        "deleted": 1
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "1/17",
+      "category": "Motion",
+      "video_sha256": "c45631697d217a443fcd74547a2a20d8722666c6986dc3d279376d9bcc61288c",
+      "source_group": "clip:f597a877f9a757515d6a",
+      "source_group_basis": "delivery_source_clip",
+      "qa_sha256": "32344dce69013de12627dba4f65ff693258423ea9c8490a9dda284d28feedb3a",
+      "mask_sha256": "b07733524201fcc73e5013634e201ff3a56b5c079f93d1899b1c05e0a095c360",
+      "qa_count": 4,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        121,
+        1080,
+        1420
+      ],
+      "qa_reviewed_questions": 4,
+      "qa_scored_questions": 3,
+      "qa_excluded_questions": {
+        "reference_unobservable": 1
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "1/18",
+      "category": "Motion",
+      "video_sha256": "4e45c72b99dab13254ca9decc189441f7324342463b2cc4afc61105fd4923298",
+      "source_group": "online:gaJLZimKyiY",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "7a274c61c161a416ea7a69ce450df6a99d95f5f1bff80dfe342e457e43a943ea",
+      "mask_sha256": "cb4df1d80c3a6d72b374eb7275da328e089c60f16912a4700e7d0d4ff70f03d9",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        300,
+        480,
+        640
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 4,
+      "qa_excluded_questions": {
+        "deleted": 3
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "1/19",
+      "category": "Motion",
+      "video_sha256": "a46a12757f705d9c43df73a88a23626d764a65436d2e11c8e8a8fb2fb0ceda85",
+      "source_group": "clip:c7f69c457a138f3b8b48",
+      "source_group_basis": "delivery_source_clip",
+      "qa_sha256": "ff64a7b0b48018c3ba247a65af21bacf86608eadef709e18e84d8c02408d21ad",
+      "mask_sha256": "7fad5e39532acc4756943f7c2570802da1545a5c7a19548a1279bc8e2b5635cd",
+      "qa_count": 3,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        147,
+        480,
+        852
+      ],
+      "qa_reviewed_questions": 3,
+      "qa_scored_questions": 1,
+      "qa_excluded_questions": {
+        "deleted": 2
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "1/20",
+      "category": "Motion",
+      "video_sha256": "9c1bdec9a377f616016a2e2c1d7c4f4416fe722c94d1ebc9fae5865f2f335c4a",
+      "source_group": "online:1nzgpbxL6-w",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "33e31eb48beb1627628359712ebc1dbb0d1a294bc4058981c5565451584a884a",
+      "mask_sha256": "198182e79b39d7a2680ccadf86e0dbdd41e20ccdbaee9081d5bc951b11996f38",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        120,
+        720,
+        1280
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 3,
+      "qa_excluded_questions": {
+        "reference_unobservable": 3,
+        "deleted": 1
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "1/21",
+      "category": "Motion",
+      "video_sha256": "4a97036792bb95aab5ad707022911b322ce675a2e067222ec226778fd7279b9d",
+      "source_group": "clip:30aa3b01da8373f7ac64",
+      "source_group_basis": "delivery_source_clip",
+      "qa_sha256": "991281b9d2de3afd38160caad0268f44b1c03721c2f51ed7bcbe1c7300436ed4",
+      "mask_sha256": "62e09db3780a21b0d2ef6db9b2ae88f70fd36f55c0b3f3e38e6160a7e697d8f6",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        140,
+        480,
+        852
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 6,
+      "qa_excluded_questions": {
+        "deleted": 1
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "1/22",
+      "category": "Motion",
+      "video_sha256": "a6fc93c5b2649fd94a2ca953d929d4a94419e80b68dd47da95d92af6ff7883d7",
+      "source_group": "online:BV1vL411X7DP",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "bfb65948f6fd1fb7bfb51d4b3436937bd12d8d2e1707c5d66a7c0decfa1f7151",
+      "mask_sha256": "662b0be3294018b282fcf168b92a55793c248c49b5e1224b1b69c19d2c86ba2a",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        100,
+        852,
+        480
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 7,
+      "qa_excluded_questions": {},
+      "split": "test"
+    },
+    {
+      "video_id": "1/23",
+      "category": "Motion",
+      "video_sha256": "7be8c68620e38c83b50eca81a7c6877527e3f89b98b78befb2db48dcf219eefa",
+      "source_group": "online:BV1gJ411U7fZ",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "fec8c40ca7057713b455a94ecef3fdd90b5356e75ec79fcf602e43e8b896a72c",
+      "mask_sha256": "5f4e65cb2ad0a0be37c7b45689f18f802a69d20363d14bbbe6c28de862c70ad7",
+      "qa_count": 6,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        150,
+        480,
+        852
+      ],
+      "qa_reviewed_questions": 6,
+      "qa_scored_questions": 5,
+      "qa_excluded_questions": {
+        "deleted": 1
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "1/24",
+      "category": "Motion",
+      "video_sha256": "ca54b582cd88c2184c0d4ac97af17321d91f637d43c1b1077ea8203ab820183c",
+      "source_group": "online:flingbot_22a7a1973e",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "66314aca1f90c4469e02efa89bccceb1cdbae335cadae75c32d4c6433256e73d",
+      "mask_sha256": "fc836342055406a679afd16ead7919730d48593f1175d662acf2cd797a94c80b",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        216,
+        480,
+        640
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 5,
+      "qa_excluded_questions": {
+        "deleted": 2
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "1/25",
+      "category": "Motion",
+      "video_sha256": "9f61e65f8b8f860a74d99813ef7a6cba2b1bd278073e2266caa58acdaf086897",
+      "source_group": "online:qfYflcm_SpM",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "40ab3d0100bf2ab7126aa2e3e3b23771d4c1fbe6cb7ae53214c1b8aaffff86af",
+      "mask_sha256": "015a6ed4b0e7d8fbb98158d21edeed6b5bca4473aa755135bbacdd4c20d2ec54",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        160,
+        240,
+        320
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 7,
+      "qa_excluded_questions": {},
+      "split": "test"
+    },
+    {
+      "video_id": "1/26",
+      "category": "Motion",
+      "video_sha256": "2f28e44af123af021acdd829b0f7ade6177821857d67839b32a9b056db1fac5b",
+      "source_group": "online:BV1wt411j71V",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "147806925b5a2c65b4e593d0deb6c43f64c3cc973197509beac1d2abca8b9540",
+      "mask_sha256": "f0c518f5ca9eba2cca20d923a1572e228ec1e5d0a43f83976b4ccb79c8885b36",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        221,
+        480,
+        852
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 5,
+      "qa_excluded_questions": {
+        "reference_unobservable": 1,
+        "deleted": 1
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "1/27",
+      "category": "Motion",
+      "video_sha256": "9c1298b90206392f98fb12f425dd07049cd2dfb79267d0e1d6174f216ebdda8f",
+      "source_group": "online:KDR9HJhuvgQ",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "efa40f3e234926b67d3880e43f10c20566e8359252eee8a9bfb37f549aa19a0d",
+      "mask_sha256": "c1e2257b4acb18564b1ca33eb0586f3a89be72684492c4ed9a256513a4cd85a9",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        131,
+        360,
+        640
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 5,
+      "qa_excluded_questions": {
+        "deleted": 2
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "1/28",
+      "category": "Motion",
+      "video_sha256": "1927ff47b15e32adf84af6933fe7482acc71a330fa0219a002c9ea83b8a19e4f",
+      "source_group": "clip:2150b905d9f167b17e42",
+      "source_group_basis": "delivery_source_clip",
+      "qa_sha256": "c82edd6b2ac8ca583fe7f5154cd1831d6e716a11c239d12b90408eb347c99c32",
+      "mask_sha256": "e3d9c0b63b1804d064b6a9da488a9bb5d36c21dc3d9cca9e60f3e87be84089b4",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        151,
+        720,
+        1280
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 5,
+      "qa_excluded_questions": {
+        "deleted": 2
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "2/9",
+      "category": "Spatial",
+      "video_sha256": "20584b8f852706404a5e9a78d7bd4d3910665ed88d744a15f8683d3af5b12a7e",
+      "source_group": "online:1erBHu3J3yw",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "7ab618d35f526adaeb8ee66f9602bc22b5b9987a285607346d1d3af093b36374",
+      "mask_sha256": "6558523e47c919863a665f05aedfa419d41275b00018257321c4bdb068c6b7ef",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        263,
+        1080,
+        1920
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 3,
+      "qa_excluded_questions": {
+        "deleted": 4
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "2/10",
+      "category": "Spatial",
+      "video_sha256": "53de5d5338ce75059f9e6ea520a721de56cc45d199069d169403746552d81e01",
+      "source_group": "online:5RcpJ6_iX04",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "932a882e752d1b48495c97622972f30874f6d1c4fbccc52f71b2f78d1408102b",
+      "mask_sha256": "6c949793d46aa8476ecad7ba67c6ea8f7d86e1b438bb36a7ebb5009f3a07071a",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        240,
+        720,
+        1280
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 3,
+      "qa_excluded_questions": {
+        "deleted": 4
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "2/11",
+      "category": "Spatial",
+      "video_sha256": "1d44841fcb8dc49b8dde946578191dbec7de4c92ad99b182a0c7813c9c2bee66",
+      "source_group": "clip:1f5653062fdbbf12047e",
+      "source_group_basis": "delivery_source_clip",
+      "qa_sha256": "a0390b6c884901a540dd6b18f4e4a62ec109ee8e1989ab0ea639bd4494a04b99",
+      "mask_sha256": "2beb6c73fe1032241cf5b51d6c187562dad78b4d6c0ae6ca12c43f1591630a55",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        151,
+        480,
+        640
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 5,
+      "qa_excluded_questions": {
+        "deleted": 2
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "2/12",
+      "category": "Spatial",
+      "video_sha256": "54a06731ef5ac36aa3dc490c584414bb0a850698ab7356eadd3bf6bfcfd86183",
+      "source_group": "online:GW7nSt1zDnU",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "e51de266a4740eee786e5a96a19fda823a8c4a6c5c79564bf1749c36ad5d1495",
+      "mask_sha256": "041f1f7e16282aa14922af0ea7b4deb60b7ddec57be08f9de30963c3832933c7",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        375,
+        1080,
+        1920
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 5,
+      "qa_excluded_questions": {
+        "deleted": 2
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "2/13",
+      "category": "Spatial",
+      "video_sha256": "77890468a420e004c886d42975e5fad78c61a367f902f49e49c56365ac30c74d",
+      "source_group": "online:Kh0_7tEqePI",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "9070ffb6e78a41f5bf350c1fed64495096b65f2d67259abde0cd27f5ea38661c",
+      "mask_sha256": "948f3dad1e69ae69d2bd4725b8d51db953e5d91da1db022d21191a1df76abce8",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        640,
+        1080,
+        1920
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 7,
+      "qa_excluded_questions": {},
+      "split": "test"
+    },
+    {
+      "video_id": "2/14",
+      "category": "Spatial",
+      "video_sha256": "cc9bdf3b92e4c08d1d4ea5fae1d129e4b9b0da664dc59fe0f3db57435dd346e3",
+      "source_group": "clip:e89c7b14b406a64b50fb",
+      "source_group_basis": "delivery_source_clip",
+      "qa_sha256": "04b436a2f3ca3bf2c92dd9a63927ab1e4379eadd1e9399011da11e0b360c8d55",
+      "mask_sha256": "a45048906f15e801bf2a854ca5db39d15e7c2fb7bd870f30aaaf46ae3dfd9ff6",
+      "qa_count": 4,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        101,
+        1080,
+        1920
+      ],
+      "qa_reviewed_questions": 4,
+      "qa_scored_questions": 3,
+      "qa_excluded_questions": {
+        "deleted": 1
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "2/15",
+      "category": "Spatial",
+      "video_sha256": "dcd4c60f06c010f1f8eb96d09d6bb5c59891b1bebe677d55e79241f34d61ec79",
+      "source_group": "online:sOvxAE0koq8",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "12360308c38ae1b08cce970016c73aaf0f4d4a2ad913d1a3bcae5bb0535e3dad",
+      "mask_sha256": "3e339a91fa91f1dd519df27aa5772ff4132071bb0c756415061122e7fa751d51",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        159,
+        720,
+        1280
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 4,
+      "qa_excluded_questions": {
+        "deleted": 3
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "2/16",
+      "category": "Spatial",
+      "video_sha256": "b0f2ec15888d99c92e03d9c2f2567e2737efac78f90d8796548363064ca5d4b1",
+      "source_group": "online:BV1p34y1p7Tq",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "0d02e3c1a418cd885a535f809c3dac19e16a225dcceee876a3077aa79ecaa5f0",
+      "mask_sha256": "01cc225c1d3f3aa033c8a4bf1fc6a4fb4462678fe6c1d472c5c33881f0d60bd3",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        330,
+        480,
+        852
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 6,
+      "qa_excluded_questions": {
+        "deleted": 1
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "2/17",
+      "category": "Spatial",
+      "video_sha256": "9d7a90c7ec9e06471a8c50deecf3dea38f620407543c94e9d448b06aec6e2a32",
+      "source_group": "online:BV194kLBMESy",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "8100e1b234515a6e8894e15c810bcb4601db5e287f2fb7ac52387e94d8d3c01f",
+      "mask_sha256": "2f1b9ac856922a49430f12581fa6ff36d68a27e50872d7c3c6ffc9ea6d10a41c",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        267,
+        480,
+        852
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 7,
+      "qa_excluded_questions": {},
+      "split": "test"
+    },
+    {
+      "video_id": "2/18",
+      "category": "Spatial",
+      "video_sha256": "cf9af69875a2d555962516b6933be1bedd6c805322b341ddecd95fc27162fa74",
+      "source_group": "online:-IAXvg6rsdc",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "d719405ed3d656c86e35c20697867f1f9507f613b74f2613757a0e44248679bd",
+      "mask_sha256": "dd6907f0c019d4bc11a4fb4220c3f3039a6d9771c2b5b51795b097d327f919ef",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        250,
+        480,
+        640
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 5,
+      "qa_excluded_questions": {
+        "deleted": 2
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "2/19",
+      "category": "Spatial",
+      "video_sha256": "b1400da90f7e43c03701abf147796638c3262cac74844552199411458129bd9f",
+      "source_group": "online:ZKpgNS9AqfM",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "6fab0f203d72d3917571af497457ec563c4fe10ad27f2e98cc724d166d8a8cd9",
+      "mask_sha256": "be315e9f6f12bc5c16843cc533c300f238de977b9f6cd9f9484edc5c8e04b41a",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        300,
+        284,
+        512
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 5,
+      "qa_excluded_questions": {
+        "deleted": 2
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "2/20",
+      "category": "Spatial",
+      "video_sha256": "cf92ead5b5ffdf5d5263d16ddcad56d1df861c283634e8e61d904efd9d256e2d",
+      "source_group": "online:LewH1hqgGEk",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "63fb927cd5dd56b5be96d39d1563d110b117be8c4c0bcd324d728873c89e32f5",
+      "mask_sha256": "47dd24e1680e18e2115dce54102383dc1351a246d881ced9f9cffa147371a8c0",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        150,
+        480,
+        640
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 4,
+      "qa_excluded_questions": {
+        "deleted": 3
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "2/21",
+      "category": "Spatial",
+      "video_sha256": "eacf947f46eb57f2dfb0f869493dd7e019cc05c313ee3361ed87274ec3cec7d5",
+      "source_group": "clip:76ec0379ca0f6c24d549",
+      "source_group_basis": "delivery_source_clip",
+      "qa_sha256": "04ef74d82738a0fd7cc8df93831d97337c5c60c87666c203ae64758a491f63eb",
+      "mask_sha256": "26084ba45b8cdc406f4ed5fccfa0ea466b7a0fdcd6a7ddabbd2e6356dd0c9d95",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        119,
+        630,
+        1280
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 7,
+      "qa_excluded_questions": {},
+      "split": "test"
+    },
+    {
+      "video_id": "2/22",
+      "category": "Spatial",
+      "video_sha256": "a4abfd5baa671cbff41bc520d7762951316bcabecb7d392fe4252be84432f59c",
+      "source_group": "clip:38bf105f4da94160b01f",
+      "source_group_basis": "delivery_source_clip",
+      "qa_sha256": "e2abf4d635c8535248077d03711e39b9551d6d7ba35c4843190b9a782430faea",
+      "mask_sha256": "665d891cd36ca4daf242917b692b91987f35428a7b297b55edaf3fcb7d5bb5dd",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        94,
+        720,
+        1280
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 5,
+      "qa_excluded_questions": {
+        "deleted": 2
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "3/8",
+      "category": "Perceptual",
+      "video_sha256": "2e012b3535f52ca612431d395b1bac357715ab8629583f840cab5de2e1410e7e",
+      "source_group": "online:0IMixsOq7Y4",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "d70093ff4f2987b74acd44defa375d97edbe84d959f32761e87c911876931fe5",
+      "mask_sha256": "a5d3aacb89488749605405634133993a8be5733a15c0b0aee3fbb82c8353f58f",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        240,
+        1080,
+        1920
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 6,
+      "qa_excluded_questions": {
+        "reference_unobservable": 1
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "3/9",
+      "category": "Perceptual",
+      "video_sha256": "15d08a5f06e38bc30d7b34657e849a59af670920524dcca602ca1ef0b4d3d475",
+      "source_group": "clip:e03bc66de4c1fa5e1149",
+      "source_group_basis": "delivery_source_clip",
+      "qa_sha256": "ffc3100582ed3ed56da18e10ec48896b02908226d8f051edf827ef9686d7bdbf",
+      "mask_sha256": "afaa5ec16dfe082d0a4bb9eb4aa0a3d8e09d0ab03eaf5957ca80ebc548e4b882",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        81,
+        1080,
+        1920
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 5,
+      "qa_excluded_questions": {
+        "deleted": 2
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "3/10",
+      "category": "Perceptual",
+      "video_sha256": "d96fb96e87c9cbfe26e6cbc0503d6864d87924a802d2636c3c843032f08dcc96",
+      "source_group": "online:CguKKl9mX2s",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "ffcaf5fef32da9a796e9b9e3b05ed9003e79814dd665037534265359d5fd9423",
+      "mask_sha256": "8f626dbecebeb05dc19583e246fa52a0bfa51862cb50627938859bafbf08ce4e",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        240,
+        720,
+        1280
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 5,
+      "qa_excluded_questions": {
+        "deleted": 2
+      },
+      "split": "test"
+    },
+    {
+      "video_id": "3/11",
+      "category": "Perceptual",
+      "video_sha256": "e0b81445e758d717f6206c11ab8b67cd86519e7a56dacefa997348d4ce126230",
+      "source_group": "online:BV1CH4y1L7Ca",
+      "source_group_basis": "original_video_id",
+      "qa_sha256": "3701cb4e146b768434fc1e0858dc3d619cccd897480f4891f19e495d12fd1d4c",
+      "mask_sha256": "7956e5257e1dba4c1784bf507dc92a9a9b6ba816e95ef74a5af88f0a803f9745",
+      "qa_count": 7,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        250,
+        640,
+        480
+      ],
+      "qa_reviewed_questions": 7,
+      "qa_scored_questions": 7,
+      "qa_excluded_questions": {},
+      "split": "test"
+    },
+    {
+      "video_id": "3/12",
+      "category": "Perceptual",
+      "video_sha256": "925d0e73f38f78faf44ac0d13aab25c59d4752b5bf8286175a6df9231b091014",
+      "source_group": "clip:b8af32b41573e2a965a2",
+      "source_group_basis": "delivery_source_clip",
+      "qa_sha256": "fba19d04f58509f1a6ee0087d8fcc9d05b330bca4d2a1db92453d8d599db44e4",
+      "mask_sha256": "e7cbd2d59e960a8f87229309550f934ffa79a5a5ce931257f4cfafb1107b61e6",
+      "qa_count": 5,
+      "has_dynamic_mask": true,
+      "mask_shape": [
+        79,
+        640,
+        480
+      ],
+      "qa_reviewed_questions": 5,
+      "qa_scored_questions": 3,
+      "qa_excluded_questions": {
+        "deleted": 2
+      },
+      "split": "test"
+    }
+  ],
+  "evolution_order": [
+    "1/1",
+    "1/2",
+    "1/3",
+    "1/4",
+    "1/5",
+    "1/6",
+    "1/7",
+    "2/1",
+    "2/2",
+    "2/3",
+    "2/4",
+    "2/5",
+    "2/6",
+    "2/7",
+    "2/8",
+    "3/1",
+    "3/2",
+    "3/3",
+    "3/4",
+    "3/5",
+    "3/6",
+    "3/7"
+  ],
+  "test_video_ids": [
+    "1/8",
+    "1/9",
+    "1/10",
+    "1/11",
+    "1/12",
+    "1/13",
+    "1/14",
+    "1/15",
+    "1/16",
+    "1/17",
+    "1/18",
+    "1/19",
+    "1/20",
+    "1/21",
+    "1/22",
+    "1/23",
+    "1/24",
+    "1/25",
+    "1/26",
+    "1/27",
+    "1/28",
+    "2/9",
+    "2/10",
+    "2/11",
+    "2/12",
+    "2/13",
+    "2/14",
+    "2/15",
+    "2/16",
+    "2/17",
+    "2/18",
+    "2/19",
+    "2/20",
+    "2/21",
+    "2/22",
+    "3/8",
+    "3/9",
+    "3/10",
+    "3/11",
+    "3/12"
+  ],
+  "evaluation_checkpoints": [
+    "A0",
+    "A7",
+    "A15",
+    "A22"
+  ]
+}

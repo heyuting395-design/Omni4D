@@ -1,0 +1,18 @@
+# Provide tools from the reconstructed 4dcodebench environment.
+[model]
+name = "YOUR_MODEL_ID"
+effort = "high"
+backend = "local"
+api_base_env = "OPENAI_BASE_URL"
+api_key_env = "OPENAI_API_KEY"
+gpu = "0"
+evaluation_gpu = "0"
+python = "${CONDA_PREFIX}/bin/python"
+scorer_python = "${CONDA_PREFIX}/bin/python"
+blender = "blender"
+
+[model.judge]
+enabled = false
+name = "YOUR_VISION_MODEL_ID"
+api_base_env = "JUDGE_BASE_URL"
+api_key_env = "JUDGE_API_KEY"

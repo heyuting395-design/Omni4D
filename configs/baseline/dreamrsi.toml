@@ -1,0 +1,22 @@
+[baseline]
+name = "dreamrsi"
+candidate_budget = 3
+width = 2
+refine = 1
+learning_rounds = 1
+feedback_metric = "semantic_dinov3"
+success_threshold = 0.8
+max_completed_reconstructions = 3
+timeout_sec = 21600
+score_timeout_sec = 14400
+# Evaluate the same 40 held-out scenes at the paper's four checkpoints.
+checkpoints = [0, 7, 15, 22]
+visual_self_evaluation = true
+agent_qa = true
+history = true
+
+[baseline.fvd]
+enabled = true
+checkpoint = "i3d/i3d_torchscript.pt"
+device = "cuda"
+# Optionally pin sha256 after obtaining the original I3D-400 detector.

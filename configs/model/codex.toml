@@ -1,0 +1,19 @@
+[model]
+name = "gpt-6-astra"
+effort = "high"
+backend = "docker"
+api_base_env = "OPENAI_BASE_URL"
+api_key_env = "OPENAI_API_KEY"
+agent_image = "omni4d/agent:4dcodebench"
+scorer_image = "omni4d/scorer:4dcodebench"
+gpu = "0"
+evaluation_gpu = "0"
+python = "python"
+scorer_python = "python"
+blender = "blender"
+
+[model.judge]
+enabled = false
+name = "YOUR_VISION_MODEL_ID"
+api_base_env = "JUDGE_BASE_URL"
+api_key_env = "JUDGE_API_KEY"
