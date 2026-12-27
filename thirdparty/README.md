@@ -16,4 +16,4 @@ python thirdparty/install.py \
 
 ## Licenses
 
-Dream-RSI is licensed under Apache 2.0. The version of 4DCodeBench used here has no top-level license file.
+Dream-RSI is licensed under Apache 2.0.
