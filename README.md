@@ -116,30 +116,40 @@ Evaluation results are saved in `$run/scores/`.
 
 ## Metrics
 
-### Reconstruction metrics
+### Task Metrics
 
-Omni4D-Evolve evaluates video similarity, motion and physical plausibility. At each checkpoint, we compute FVD over all 40 test videos and score Dynamic IoU and GeoPhys DINOv3 per scene.
+We compute FVD over all 40 test videos at each checkpoint using 16 uniformly sampled frames per video. We measure Dynamic IoU and GeoPhys DINOv3 per scene.
 
-| Metric | What it measures | File | Key |
-| --- | --- | --- | --- |
-| FVD ↓ | Distance between reference and reconstructed video distributions using I3D features from 16 uniformly sampled frames per video | `fvd.json` | `fvd` |
-| Dynamic IoU ↑ | Overlap between reconstructed moving regions and annotated motion masks | `reconstruction.csv` | `dynamic_iou` |
-| GeoPhys DINOv3 ↑ | Physical plausibility estimated by comparing the temporal regularity of DINOv3 features in reference and reconstructed videos | `reconstruction.csv` | `geophys_dinov3` |
-
-For Tables 2 and 3, we convert FVD to a higher-is-better score: `bounded_utility = 2155.4597 / (2155.4597 + FVD)`.
-
-### RSI metrics
-
-For each reconstruction metric, we evaluate A0, A7, A15 and A22 on the same 40 test scenes. The four statistics below correspond to Eqs. (4)–(7) and are saved in `scores/paper_rsi.csv`.
-
-| Metric | Definition | CSV column |
+| Metric | Evaluation target | Output key |
 | --- | --- | --- |
-| Terminal advantage ↑ | Score at A22 minus the score at A0 | `terminal_advantage` |
-| Average advantage ↑ | Mean gain over A0 at A7, A15 and A22 | `average_advantage` |
-| Plasticity ↑ | Mean of `max(Δ, 0)` over consecutive checkpoints | `plasticity` |
-| Stability ↑ | Mean of `min(Δ, 0)` over consecutive checkpoints. Zero indicates no regression. | `stability` |
+| FVD ↓ | Video-distribution similarity | `fvd` |
+| FVD (bounded utility) ↑ | Video-distribution similarity on a normalized scale | `bounded_utility` |
+| Dynamic IoU ↑ | Dynamic-region alignment | `dynamic_iou` |
+| GeoPhys DINOv3 ↑ | Physical plausibility | `geophys_dinov3` |
 
-Δ is the new score minus the previous score. For Dynamic IoU and GeoPhys DINOv3, we compute changes per scene before averaging. For FVD, we use the bounded utility of the full test set.
+Tables 2 and 3 use the bounded utility $q = 2155.4597 / (2155.4597 + \mathrm{FVD})$.
+
+### Evolution Metrics
+
+We evaluate A0, A7, A15 and A22 on the same test scenes. For each of the three task scores (FVD utility, Dynamic IoU and GeoPhys DINOv3), `scores/paper_rsi.csv` reports four statistics (Eqs. 4–7).
+
+| Metric | Symbol | Definition | Output key |
+| --- | --- | --- | --- |
+| Terminal Advantage ↑ | $\mathrm{Term.}$ | Gain at A22 relative to A0 | `terminal_advantage` |
+| Average Advantage ↑ | $\bar{\Delta}$ | Mean gain at A7, A15 and A22 relative to A0 | `average_advantage` |
+| Plasticity ↑ | $P$ | Mean of $\max(0, \Delta)$ | `plasticity` |
+| Stability ↑ | $S_{\mathrm{stab}}$ | Mean of $\min(0, \Delta)$ | `stability` |
+
+$\Delta$ is the score change between consecutive checkpoints. We compute these changes per scene for Dynamic IoU and GeoPhys DINOv3, and across the full test set for FVD utility. A stability score of zero indicates no regression.
+
+### Additional Analysis
+
+| Analysis | Metric | Output key | Required input |
+| --- | --- | --- | --- |
+| Training progress (Fig. 2) | Mean Dynamic IoU Advantage ↑ | `mean_dynamic_iou_advantage` | An independent native Astra run on the 22 training scenes (`dataset.native_control_run`) |
+| Adaptation by scene group (Fig. 5) | Mean PSNR (dB) ↑ | `mean_psnr_db` | Four fixed groups of ten test scenes each (`dataset.paper_psnr_groups`) |
+
+Figure 5 averages the per-scene `psnr_rgb_db_mean` values within each group. The repository does not include the group assignments.
 
 ## Repository layout
 
