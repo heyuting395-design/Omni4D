@@ -22,6 +22,8 @@ cd Omni4D
 
 ### Requirements
 
+The following setup is only required to run the baselines. If you only need the dataset, skip to the Dataset section.
+
 - Python 3.12
 - Git
 
@@ -33,7 +35,7 @@ source .venv/bin/activate
 python thirdparty/install.py
 ```
 
-The installer fetches the [pinned source revisions](thirdparty/sources.toml). For offline installation, see [thirdparty/README.md](thirdparty/README.md). To check the dataset without a GPU or API credentials, skip to [Dataset](#dataset).
+The installer downloads the versions of 4DCodeBench and Dream-RSI used in our experiments.
 
 ### Build the container images
 
@@ -77,7 +79,7 @@ Each video has a binary mask of moving regions and questions tied to specific fr
 | Spatial | 8 | 14 |
 | Perceptual | 7 | 5 |
 
-Check the split and file hashes before downloading model weights. The dry run should report 22 training videos, 40 test videos and zero model calls.
+For baseline runs, use the following command after running `python thirdparty/install.py` to verify the split and file hashes. This check requires no GPU, model weights or API credentials. The dry run should report 22 training videos, 40 test videos and zero model calls.
 
 ```bash
 work=$(mktemp -d)
