@@ -114,6 +114,20 @@ python scripts/evaluate.py --run "$run"
 
 Evaluation results are saved in `$run/scores/`.
 
+## Metrics
+
+Omni4D-Evolve evaluates video similarity, motion and physical plausibility. At each checkpoint, we compute FVD over all 40 test videos and score Dynamic IoU and GeoPhys DINOv3 per scene.
+
+| Metric | What it measures | File | Key |
+| --- | --- | --- | --- |
+| FVD ↓ | Distance between reference and reconstructed video distributions using I3D features from 16 uniformly sampled frames per video | `fvd.json` | `fvd` |
+| Dynamic IoU ↑ | Overlap between reconstructed moving regions and annotated motion masks | `reconstruction.csv` | `dynamic_iou` |
+| GeoPhys DINOv3 ↑ | Physical plausibility estimated by comparing the temporal regularity of DINOv3 features in reference and reconstructed videos | `reconstruction.csv` | `geophys_dinov3` |
+
+For Tables 2 and 3, we convert FVD to a higher-is-better score: `bounded_utility = 2155.4597 / (2155.4597 + FVD)`.
+
+With all four checkpoints (A0, A7, A15, A22), `paper_rsi.csv` reports terminal advantage, average advantage, plasticity and stability for each metric.
+
 ## Repository layout
 
 ```text
