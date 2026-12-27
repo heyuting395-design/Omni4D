@@ -75,14 +75,9 @@ Place the extracted `omni4d_dataset/` directory beside `Omni4D/`.
 The default dataset profile resolves this location relative to the code
 repository. Set `OMNI4D_DATA_ROOT` only if the dataset is elsewhere.
 
-The fixed paper protocol contains 62 scenes: 22 ordered online-evolution scenes
-and 40 held-out test scenes. `manifests/split.json` records these assignments;
-`manifests/catalog.json` records the A1-through-A22 evolution order. No validation
-split is used. The four challenging analysis groups in the paper are a separate
-grouping whose final membership is not yet included in this release.
-
-The selected 62 scenes contain 415 QA records, including 299 valid Yes/No
-questions (106 train, 193 test). The release omits reviewer identifiers and timestamps.
+Omni4D uses 22 scenes for online learning and 40 for testing, with no validation
+split. Of the 415 annotated questions, 299 count toward the Yes/No score
+(106 training, 193 test).
 
 | Category | Evolution training | Held-out test | Total |
 | --- | ---: | ---: | ---: |
@@ -109,21 +104,13 @@ Each mask contains `mask` with shape `(frames, height, width)`. Each QA export
 contains `questions` and reference frame times `pts`. Video data and model
 weights remain external to this repository.
 
-`manifests/split.json` is ready to use. Its first 22 records are the evolution
-scenes in the specified order, followed by the 40 test scenes. The loader checks
-the complete scene set, split assignments, and evolution order. A test record
-has this schema:
+The `cases` array in `manifests/split.json` lists the 22 training scenes in
+checkpoint order (A1–A22), followed by the 40 test scenes. The loader checks
+the split and order against `manifests/catalog.json`.
 
-```json
-{"video_id": "1/8", "split": "test"}
-```
-
-The catalog supplies source groups from original-video provenance where available.
-For videos where only a delivery-source clip identity is recorded, review their
-original source relationships and provide `source_group` overrides when several
-clips share an original recording. Source groups and identical video bytes may
-not cross splits. This is a reproducibility check, not a certification of hidden
-test isolation.
+Clips from the same recording must share a `source_group`. If the catalog
+identifies only individual clips, set this field manually. The loader rejects
+duplicate videos and source groups that span both splits.
 
 Configure the data and checkpoint locations:
 
@@ -202,15 +189,14 @@ Dream-RSI additionally allows three candidates per video; the fixed baseline
 allows one. This difference is reported and must be accounted for when comparing
 methods. The completion monitor counts structurally valid video/world deliveries,
 including failed-build recovery, and stops the agent at its declared limit. It
-is a cooperative-agent polling budget, not an adversarial enforcement guarantee.
+relies on polling, so the limit may be exceeded between checks.
 
 Each task gets a fresh provider configuration and session. Same-video refinements
 inherit parent code; cross-video assets are limited to the frozen policy and
 history. Reconstruction agents do not receive numeric evaluator feedback.
 The Docker backend mounts the current video, task, public checker, and workspace;
 the evaluator runs separately. The local backend is intended for development and
-does not provide OS access isolation. The benchmark does not claim formal hidden
-test certification for either backend.
+runs on the host without OS-level isolation.
 
 Completed task records can be reused on resume. Interrupted task directories are
 retained and reported explicitly rather than overwritten. Configuration, input,
@@ -248,9 +234,8 @@ Population covariances are used. FVD is computed across all 40 reference videos
 and all 40 selected reconstructions at each checkpoint, never averaged per video.
 The detector hash, implementation hash, frame indices, and feature vectors are
 recorded. Set `baseline.fvd.sha256` to pin a previously verified detector hash.
-This explicit implementation convention still requires comparison against the
-original experiment's detector and preprocessing before claiming exact numerical
-reproduction; the supplied PDF does not specify those artifacts.
+For comparable FVD scores, match the detector weights and preprocessing
+across runs.
 
 `test.py` computes cohort FVD after completing all requested checkpoints.
 `evaluate.py --run RUN` recomputes reports and FVD with cached features in the
@@ -270,8 +255,9 @@ set. A fixed A0 baseline has raw scores but no measured evolution statistics.
 For Figure 5, supply `dataset.paper_psnr_groups` as the path to a JSON object
 whose keys are `physical_changes`, `multiple_objects`, `temporal_detail`, and
 `spatial_detail`, each containing the paper's ten held-out video IDs (for example,
-`"1/8"`). Group membership is frozen into the experiment protocol. The report
-does not substitute Motion/Spatial/Perceptual or invent missing memberships.
+`"1/8"`). The protocol records the groups at setup. The repository does
+not include the Figure 5 group assignments.
+
 For Figure 2, first collect independent native reconstructions of all 22 evolution
 videos with `baseline.training_control = true` in a 4dcodebench profile. This
 reconstructs training videos at A0 without learning. Set `dataset.native_control_run`
@@ -353,13 +339,8 @@ and each dependency's `UPSTREAM.json` for origins and per-file hashes. Cross-vid
 task scheduling and history transfer are benchmark adapters and should be
 described as such when reporting Dream-RSI results.
 
+## Citation
 
-## Citation and release scope
+*From Glimpses to Worlds: Online Evolving Agentic 4D Visual Intelligence for Complex Object Interaction*.
 
-Please cite *From Glimpses to Worlds: Online Evolving Agentic 4D Visual Intelligence for Complex Object Interaction*
-and identify this version as Omni4D-Evolve English QA. The translated prompts
-can affect model responses. Report the annotation language and catalog hash
-when comparing results. The original answer labels and evidence windows are preserved.
-
-No project-wide license is specified in this snapshot. Third-party code,
-weights and source videos have separate terms.
+Third-party code, weights and videos are subject to their respective terms.

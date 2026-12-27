@@ -1,4 +1,4 @@
-# Python 3.12. Versions follow the archived scorer specification, not a pip freeze.
+# Python 3.12 dependencies for the scorer.
 # Native CUDA extensions and system libraries require the additional README steps.
 torch==2.13.0
 torchvision==0.28.0
