@@ -169,4 +169,4 @@ We thank the [Dream-RSI](https://github.com/google-research/dream-rsi) team for 
 
 ## 📬 Contact
 
-For questions or bug reports, open a [GitHub issue](https://github.com/heyuting395-design/Omni4D/issues). Include the commit, command and error message, and remove API keys and private data before posting.
+For questions or bug reports, open a [GitHub issue](https://github.com/heyuting395-design/Omni4D/issues).
