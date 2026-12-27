@@ -110,23 +110,11 @@ python scripts/test.py --run "$run"
 
 ## Evaluation
 
-`test.py` scores each reconstruction and computes FVD across the 40 test videos at each checkpoint. To regenerate reports from an existing run using cached features, run:
-
 ```bash
 python scripts/evaluate.py --run "$run"
 ```
 
-The scorer writes results to `$run/scores/`.
-
-| File | Contents |
-| --- | --- |
-| `reconstruction.csv` | Per-scene reconstruction metrics, including Dynamic IoU |
-| `paired_gains.csv` | Changes from A0 on the same test scenes |
-| `fvd.json` | FVD by checkpoint and detector details |
-| `paper_rsi.csv` | Terminal advantage, average advantage, plasticity and stability across all four checkpoints |
-| `cost_summary.csv` | Costs across candidates and stages |
-
-**Video QA** is optional. Before creating a run, set `enabled = true` under `[model.judge]` in [codex.toml](configs/model/codex.toml), choose a vision model and set `JUDGE_BASE_URL` and `JUDGE_API_KEY`. The judge receives the question and reconstructed frames from the annotated interval. Of 415 questions, 106 training and 193 test questions have scored Yes/No answers.
+Evaluation results are saved in `$run/scores/`.
 
 ## Repository layout
 
