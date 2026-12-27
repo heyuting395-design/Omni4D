@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/eager4d.svg" width="464" alt="EAGER4D">
+  <img src="assets/eager4d.svg" width="464" alt="EAGER4D">
 </p>
 
 <h1 align="center">From Glimpses to Worlds:<br>Online Evolving Agentic 4D Visual Intelligence for Complex Object Interaction</h1>
