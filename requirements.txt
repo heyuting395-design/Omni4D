@@ -1,3 +1,4 @@
+--extra-index-url https://download.pytorch.org/whl/cu130
 # Python 3.12 dependencies for the scorer.
 # Native CUDA extensions and system libraries require the additional README steps.
 torch==2.13.0

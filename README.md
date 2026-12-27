@@ -22,28 +22,18 @@ cd Omni4D
 
 ### Requirements
 
-The dataset can be used independently of the baseline environment.
-
-- Python 3.12
-- Git
-
-Run all commands from the repository root.
+The baselines require Python 3.12 and Git. The dataset can be used independently.
 
 ```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-python thirdparty/install.py
+pip install -r requirements.txt
 ```
-
-The installer downloads the versions of 4DCodeBench and Dream-RSI used in our experiments.
 
 ### Build the container images
 
 The default `codex` profile requires an NVIDIA GPU, Docker and the NVIDIA Container Toolkit. Dream-RSI also runs the Codex CLI on the host for policy updates and history summaries.
 
 ```bash
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu130
+python thirdparty/install.py
 
 docker build -f thirdparty/4dcodebench/harness/base/Dockerfile \
   -t 4dcb/sim-base:dev thirdparty/4dcodebench
