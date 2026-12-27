@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="464" height="90" viewBox="0 0 464 90" role="img" aria-label="EAGER4D">
+  <style>
+    .word { fill: #25355b }
+    @media (prefers-color-scheme: dark) { .word { fill: #e5edff } }
+  </style>
+  <defs>
+    <linearGradient id="base" x2="1" y2="0.4">
+      <stop stop-color="#4642c8"/><stop offset="1" stop-color="#606ffa"/>
+    </linearGradient>
+    <linearGradient id="top" x2="1" y2="0.6">
+      <stop stop-color="#24d7bd"/><stop offset="1" stop-color="#089bbf"/>
+    </linearGradient>
+    <linearGradient id="time" x2="1" y2="0.35">
+      <stop stop-color="#5673ef"/><stop offset="1" stop-color="#0aafaf"/>
+    </linearGradient>
+  </defs>
+  <!-- Successive frames form an isometric volume. -->
+  <path fill="url(#base)" d="M5 49 44 69 83 49V64L44 84 5 64Z"/>
+  <path fill="url(#time)" d="M5 30 44 50 83 30V45L44 65 5 45Z"/>
+  <path fill="#152e88" opacity=".23" d="M44 50 83 30V45L44 65ZM44 69 83 49V64L44 84Z"/>
+  <path fill="url(#top)" fill-rule="evenodd" d="M5 26 44 6 83 26 44 46ZM34 18V34L57 26Z"/>
+  <g class="word" fill-rule="evenodd">
+    <path id="e" d="M108 20H145V29H119V40H142V49H119V61H146V70H108Z"/>
+    <path d="M150 70 171 20H182L203 70H191L187 59H166L162 70ZM169.5 50H183.5L176.5 32Z"/>
+    <path d="M250 26 243 34Q237 29 230 29C221 29 215 36 215 45S221 61 231 61Q237 61 241 58V50H229V41H251V63Q242 71 230 71C214 71 204 60 204 45S215 19 230 19Q242 19 250 26Z"/>
+    <path d="M261 20H298V29H272V40H295V49H272V61H299V70H261Z"/>
+    <path d="M308 20H330Q350 20 350 37Q350 48 340 52L353 70H340L329 54H319V70H308ZM319 29V45H330Q339 45 339 37T330 29Z"/>
+  </g>
+  <path fill="url(#time)" fill-rule="evenodd" d="M356 51 381 20H394V50H401V59H394V70H383V59H356ZM368 50H383V31ZM409 20H429C445 20 456 30 456 45S445 70 429 70H409ZM420 30V60H429C439 60 445 54 445 45S439 30 429 30Z"/>
+</svg>

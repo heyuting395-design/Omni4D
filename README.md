@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/eager4d.svg" width="464" alt="EAGER4D">
+</p>
+
 <h1 align="center">From Glimpses to Worlds:<br>Online Evolving Agentic 4D Visual Intelligence for Complex Object Interaction</h1>
 
 **Omni4D-Evolve** is a benchmark for studying how agents improve at 4D reconstruction as they encounter new scenes. It comprises 62 monocular videos of complex object interactions. From sparse observations, an agent must reconstruct the 3D scene over time, including fast motions and changes in object state that may occur between sampled frames.
@@ -11,7 +15,7 @@ This repository contains the benchmark and two baselines.
 | [4DCodeBench](https://github.com/4DCodeBench/4DCodeBench) | Uses the initial harness (A0) for every scene. | A0 |
 | [Dream-RSI](https://github.com/google-research/dream-rsi) | Updates the exploration policy by replaying recorded discovery trees. | A0, A7, A15, A22 |
 
-## Setup
+## 🚀 Start here
 
 ### Clone the repository
 
@@ -20,7 +24,7 @@ git clone https://github.com/heyuting395-design/Omni4D.git
 cd Omni4D
 ```
 
-### Baseline requirements
+### 🐳 Docker and baseline requirements
 
 - Python 3.12 and Git
 - NVIDIA GPU
@@ -32,7 +36,7 @@ pip install -r requirements.txt
 bash scripts/setup_baselines.sh
 ```
 
-## Dataset
+## 🎬 Dataset
 
 Place `omni4d_dataset/` alongside `Omni4D/`. To use another location, set `OMNI4D_DATA_ROOT` to the dataset directory.
 
@@ -80,7 +84,7 @@ curl -L --fail 'https://www.dropbox.com/s/ge9e5ujwgetktms/i3d_torchscript.pt?dl=
   -o "$OMNI4D_CHECKPOINTS/i3d/i3d_torchscript.pt"
 ```
 
-## Run the baselines
+## 🧪 Run the baselines
 
 Set `OPENAI_BASE_URL` and `OPENAI_API_KEY` in the environment. Check the model ID in [codex.toml](configs/model/codex.toml) before starting. Agent runs send data to the configured provider and may incur charges.
 
@@ -106,7 +110,7 @@ python scripts/train.py --config codex omni4d dreamrsi --run "$run"
 python scripts/test.py --run "$run"
 ```
 
-## Evaluation
+## 🎯 Evaluation
 
 ```bash
 python scripts/evaluate.py --run "$run"
@@ -114,7 +118,7 @@ python scripts/evaluate.py --run "$run"
 
 Evaluation results are saved in `$run/scores/`.
 
-## Metrics
+## 📊 Metrics
 
 ### Task Metrics
 
@@ -143,7 +147,7 @@ We compute FVD over all 40 test videos at each checkpoint using 16 uniformly sam
 | Training progress | Mean Dynamic IoU Advantage over native Astra ↑ | `mean_dynamic_iou_advantage` |
 | Adaptation by scene group | Mean PSNR (dB) ↑ | `mean_psnr_db` |
 
-## Repository layout
+## 📂 Repository layout
 
 ```text
 configs/              Model, dataset and baseline profiles
@@ -154,3 +158,15 @@ src/reconstruction/   Agent sessions and reconstruction budgets
 src/evaluation/       Scoring, checkpoint comparisons and reports
 thirdparty/           Dependency installer and pinned revisions
 ```
+
+## 📄 Third-party licenses
+
+Dream-RSI uses the [Apache License 2.0](https://github.com/google-research/dream-rsi/blob/8ec35bd2538220517ce1bfca4282db21b8c518db/LICENSE). The [4DCodeBench revision used here](https://github.com/4DCodeBench/4DCodeBench/tree/6c466be34107d7f388f30f97bf059b68ba1a21b0) has no top-level license file. Check with the authors before redistributing their code. Datasets and model weights may have separate terms.
+
+## 🙏 Acknowledgments
+
+We thank the [Dream-RSI](https://github.com/google-research/dream-rsi) team for the policy search tools and the [4DCodeBench](https://github.com/4DCodeBench/4DCodeBench) team for the reconstruction environment and scoring tools.
+
+## 📬 Contact
+
+For questions or bug reports, open a [GitHub issue](https://github.com/heyuting395-design/Omni4D/issues). Include the commit, command and error message, and remove API keys and private data before posting.
