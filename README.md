@@ -129,25 +129,19 @@ We compute FVD over all 40 test videos at each checkpoint using 16 uniformly sam
 
 ### Evolution Metrics
 
-We evaluate A0, A7, A15 and A22 on the same test scenes. For each of the three task scores (FVD utility, Dynamic IoU and GeoPhys DINOv3), `scores/paper_rsi.csv` reports four statistics (Eqs. 4–7).
-
 | Metric | Symbol | Definition | Output key |
 | --- | --- | --- | --- |
 | Terminal Advantage ↑ | $\mathrm{Term.}$ | Gain at A22 relative to A0 | `terminal_advantage` |
 | Average Advantage ↑ | $\bar{\Delta}$ | Mean gain at A7, A15 and A22 relative to A0 | `average_advantage` |
-| Plasticity ↑ | $P$ | Mean of $\max(0, \Delta)$ | `plasticity` |
-| Stability ↑ | $S_{\mathrm{stab}}$ | Mean of $\min(0, \Delta)$ | `stability` |
-
-$\Delta$ is the score change between consecutive checkpoints. We compute these changes per scene for Dynamic IoU and GeoPhys DINOv3, and across the full test set for FVD utility. A stability score of zero indicates no regression.
+| Plasticity ↑ | $P$ | Mean stepwise gain, counting losses as zero | `plasticity` |
+| Stability ↑ | $S_{\mathrm{stab}}$ | Mean stepwise change, counting gains as zero | `stability` |
 
 ### Additional Analysis
 
 | Analysis | Metric | Output key | Required input |
 | --- | --- | --- | --- |
-| Training progress (Fig. 2) | Mean Dynamic IoU Advantage ↑ | `mean_dynamic_iou_advantage` | An independent native Astra run on the 22 training scenes (`dataset.native_control_run`) |
-| Adaptation by scene group (Fig. 5) | Mean PSNR (dB) ↑ | `mean_psnr_db` | Four fixed groups of ten test scenes each (`dataset.paper_psnr_groups`) |
-
-Figure 5 averages the per-scene `psnr_rgb_db_mean` values within each group. The repository does not include the group assignments.
+| Training progress | Mean Dynamic IoU Advantage ↑ | `mean_dynamic_iou_advantage` | An independent native Astra run on the 22 training scenes (`dataset.native_control_run`) |
+| Adaptation by scene group | Mean PSNR (dB) ↑ | `mean_psnr_db` | Four fixed groups of ten test scenes each, supplied separately (`dataset.paper_psnr_groups`) |
 
 ## Repository layout
 
