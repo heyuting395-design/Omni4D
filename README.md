@@ -20,14 +20,12 @@ git clone https://github.com/heyuting395-design/Omni4D.git
 cd Omni4D
 ```
 
-### Requirements
-
-For the baselines only:
+### Baseline requirements
 
 - Python 3.12 and Git
 - NVIDIA GPU
 - Docker with NVIDIA Container Toolkit
-- Codex CLI on the host (Dream-RSI only)
+- Codex CLI on the host for Dream-RSI
 
 ```bash
 pip install -r requirements.txt
