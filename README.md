@@ -22,7 +22,7 @@ cd Omni4D
 
 ### Requirements
 
-The following setup is only required to run the baselines. If you only need the dataset, skip to the Dataset section.
+The dataset can be used independently of the baseline environment.
 
 - Python 3.12
 - Git
@@ -79,13 +79,15 @@ Each video has a binary mask of moving regions and questions tied to specific fr
 | Spatial | 8 | 14 |
 | Perceptual | 7 | 5 |
 
-For baseline runs, use the following command after running `python thirdparty/install.py` to verify the split and file hashes. This check requires no GPU, model weights or API credentials. The dry run should report 22 training videos, 40 test videos and zero model calls.
+After installing the baseline dependencies, run the following command to verify the dataset split and file hashes. The check requires no GPU, model weights, or API credentials.
 
 ```bash
 work=$(mktemp -d)
 OMNI4D_CHECKPOINTS="$work" python scripts/train.py \
   --config codex omni4d dreamrsi --run "$work/run" --dry-run
 ```
+
+The expected output lists 22 training videos, 40 test videos, and zero model calls.
 
 ### Download scoring checkpoints
 
