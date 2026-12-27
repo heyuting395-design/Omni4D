@@ -127,8 +127,6 @@ We compute FVD over all 40 test videos at each checkpoint using 16 uniformly sam
 | Dynamic IoU ↑ | Dynamic-region alignment | `dynamic_iou` |
 | GeoPhys DINOv3 ↑ | Physical plausibility | `geophys_dinov3` |
 
-Tables 2 and 3 use the bounded utility $q = 2155.4597 / (2155.4597 + \mathrm{FVD})$.
-
 ### Evolution Metrics
 
 We evaluate A0, A7, A15 and A22 on the same test scenes. For each of the three task scores (FVD utility, Dynamic IoU and GeoPhys DINOv3), `scores/paper_rsi.csv` reports four statistics (Eqs. 4–7).
