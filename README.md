@@ -4,12 +4,12 @@
 
 To measure how well experience transfers across scenes, we update the agent’s policy over 22 training videos and evaluate it on the same 40 held-out videos before training and after 7, 15, and 22 videos.
 
-This repository contains the benchmark and two baselines. The paper also introduces EAGER4D, whose implementation is not included here.
+This repository contains the benchmark and two baselines.
 
-| Baseline | What carries over between videos | Test checkpoints |
+| Baseline | Online evolution | Test checkpoints |
 | --- | --- | --- |
-| [4DCodeBench](https://github.com/4DCodeBench/4DCodeBench) | Nothing. Each scene starts with a fresh session. | A0 |
-| [Dream-RSI](https://github.com/google-research/dream-rsi) | The updated exploration policy and training history | A0, A7, A15, A22 |
+| [4DCodeBench](https://github.com/4DCodeBench/4DCodeBench) | Uses the initial harness (A0) for every scene. | A0 |
+| [Dream-RSI](https://github.com/google-research/dream-rsi) | Updates the exploration policy by replaying recorded discovery trees. | A0, A7, A15, A22 |
 
 ## Setup
 
