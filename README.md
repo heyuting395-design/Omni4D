@@ -20,7 +20,12 @@ git clone https://github.com/heyuting395-design/Omni4D.git
 cd Omni4D
 ```
 
-Use Python 3.12 and Git. Run all commands from the repository root.
+### Requirements
+
+- Python 3.12
+- Git
+
+Run all commands from the repository root.
 
 ```bash
 python3.12 -m venv .venv
