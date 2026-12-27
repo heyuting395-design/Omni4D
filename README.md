@@ -138,10 +138,10 @@ We compute FVD over all 40 test videos at each checkpoint using 16 uniformly sam
 
 ### Additional Analysis
 
-| Analysis | Metric | Output key | Required input |
-| --- | --- | --- | --- |
-| Training progress | Mean Dynamic IoU Advantage ↑ | `mean_dynamic_iou_advantage` | An independent native Astra run on the 22 training scenes (`dataset.native_control_run`) |
-| Adaptation by scene group | Mean PSNR (dB) ↑ | `mean_psnr_db` | Four fixed groups of ten test scenes each, supplied separately (`dataset.paper_psnr_groups`) |
+| Analysis | Metric | Output key |
+| --- | --- | --- |
+| Training progress | Mean Dynamic IoU Advantage over native Astra ↑ | `mean_dynamic_iou_advantage` |
+| Adaptation by scene group | Mean PSNR (dB) ↑ | `mean_psnr_db` |
 
 ## Repository layout
 
