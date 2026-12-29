@@ -4,11 +4,18 @@
 
 <h1 align="center">From Glimpses to Worlds:<br>Online Evolving Agentic 4D Visual Intelligence for Complex Object Interaction</h1>
 
+<p align="center">
+  <a href="#dataset"><img src="https://img.shields.io/badge/Benchmark-Omni4D--Evolve-2463A6?logo=github&amp;logoColor=white" alt="Benchmark: Omni4D-Evolve"></a>
+  <a href="https://github.com/LuChuhan/Omni4D/"><img src="https://img.shields.io/badge/Method-EAGER4D-16846C?logo=github&amp;logoColor=white" alt="Method: EAGER4D"></a>
+  <img src="https://img.shields.io/badge/arXiv-Coming%20soon-B31B1B?logo=arxiv&amp;logoColor=white" alt="arXiv: Coming soon">
+  <img src="https://img.shields.io/badge/Project%20Page-Coming%20soon-64748B?logo=googlechrome&amp;logoColor=white" alt="Project page: Coming soon">
+</p>
+
 **Omni4D-Evolve** is a benchmark for studying how agents improve at 4D reconstruction as they encounter new scenes. It comprises 62 monocular videos of complex object interactions. From sparse observations, an agent must reconstruct the 3D scene over time, including fast motions and changes in object state that may occur between sampled frames.
 
 To measure how well experience transfers across scenes, we update the agent’s policy over 22 training videos and evaluate it on the same 40 held-out videos before training and after 7, 15, and 22 videos.
 
-This repository contains the benchmark and two baselines.
+This repository contains the **Omni4D-Evolve benchmark** and two baselines. The [EAGER4D implementation](https://github.com/LuChuhan/Omni4D/) is maintained separately.
 
 | Baseline | Online evolution | Test checkpoints |
 | --- | --- | --- |
@@ -36,31 +43,33 @@ pip install -r requirements.txt
 bash scripts/setup_baselines.sh
 ```
 
+<a id="dataset"></a>
+
 ## 🎬 Dataset
 
 Place `omni4d_dataset/` alongside `Omni4D/`. To use another location, set `OMNI4D_DATA_ROOT` to the dataset directory.
+
+| Split | Scene IDs | Videos | Scored questions |
+| --- | --- | ---: | ---: |
+| Training | `train/1` – `train/22` | 22 | 106 |
+| Test | `test/1` – `test/40` | 40 | 193 |
 
 ```text
 omni4d_dataset/
 ├── manifests/
 │   ├── catalog.json
 │   └── split.json
-├── 1/
-│   ├── 8.mp4
-│   └── annotations/8/
-│       ├── dynamic_mask.npz
-│       └── qa.json
-├── 2/
-└── 3/
+├── train/
+│   ├── 1.mp4 … 22.mp4
+│   └── annotations/1/ … 22/
+└── test/
+    ├── 1.mp4 … 40.mp4
+    └── annotations/1/ … 40/
 ```
 
-Each video has a binary mask of moving regions and questions tied to specific frame intervals. The [catalog](manifests/catalog.json) lists the scene descriptions and file hashes. The [split](manifests/split.json) gives the training order and test IDs.
+Each video has a matching annotation directory. For example, `test/1.mp4` pairs with `test/annotations/1/dynamic_mask.npz` and `test/annotations/1/qa.json`.
 
-| Category | Training | Test |
-| --- | ---: | ---: |
-| Motion | 7 | 21 |
-| Spatial | 8 | 14 |
-| Perceptual | 7 | 5 |
+Follow the numeric training order in [split.json](manifests/split.json). Evaluate each frozen checkpoint on the same 40 test videos. The [catalog](manifests/catalog.json) lists scene descriptions and file hashes.
 
 After installing the baseline dependencies, run the following command to verify the dataset split and file hashes. The check requires no GPU, model weights, or API credentials.
 
@@ -83,6 +92,8 @@ mkdir -p "$OMNI4D_CHECKPOINTS/i3d"
 curl -L --fail 'https://www.dropbox.com/s/ge9e5ujwgetktms/i3d_torchscript.pt?dl=1' \
   -o "$OMNI4D_CHECKPOINTS/i3d/i3d_torchscript.pt"
 ```
+
+<a id="run-the-baselines"></a>
 
 ## 🧪 Run the baselines
 
@@ -117,6 +128,8 @@ python scripts/evaluate.py --run "$run"
 ```
 
 Evaluation results are saved in `$run/scores/`.
+
+<a id="metrics"></a>
 
 ## 📊 Metrics
 

@@ -57,12 +57,12 @@ def report(run):
                     continue
                 raw_delta = right - left
                 row = {"task_id": task, "source_group": current["source_group"], "version": version,
-                       "evaluation_group": current["evaluation_group"], "category": current.get("category", "unspecified"), "metric": metric,
+                       "evaluation_group": current["evaluation_group"], "metric": metric,
                        "A0": left, "Ak": right, "delta": raw_delta,
                        "improvement": -raw_delta if metric == "depth_error" else raw_delta}
                 pairs.append(row)
-                groups[(version, current["evaluation_group"], current.get("category", "unspecified"), metric)].append(row)
-    summary = [dict(zip(("version", "evaluation_group", "category", "metric"), key), n_videos=len(values),
+                groups[(version, current["evaluation_group"], metric)].append(row)
+    summary = [dict(zip(("version", "evaluation_group", "metric"), key), n_videos=len(values),
                     **confidence_interval(values)) for key, values in sorted(groups.items())]
     write_csv(run / "scores/paired_gains.csv", pairs)
     write_csv(run / "scores/transfer_summary.csv", summary)
@@ -131,15 +131,15 @@ def report(run):
             refinements.append(identity | reading)
     write_csv(run / "scores/refinement.csv", refinements)
     write_csv(run / "scores/parent_improvements.csv", parent_deltas)
-    category_groups = defaultdict(list)
+    split_groups = defaultdict(list)
     for row in rows:
         for metric in METRICS:
-            category_groups[(row["split"], row["version"], row.get("category", "unspecified"), metric)].append(row["metrics"].get(metric))
-    category_summary = [dict(zip(("split", "version", "category", "metric"), key),
+            split_groups[(row["split"], row["version"], metric)].append(row["metrics"].get(metric))
+    split_summary = [dict(zip(("split", "version", "metric"), key),
                              n_videos=len(values), available=sum(finite(x) for x in values),
                              mean=mean([value for value in values if finite(value)]))
-                        for key, values in sorted(category_groups.items())]
-    write_csv(run / "scores/category_summary.csv", category_summary)
+                        for key, values in sorted(split_groups.items())]
+    write_csv(run / "scores/split_summary.csv", split_summary)
     from .reuse import compute
     labels = run / "memory_labels.json"
     write_json(run / "scores/memory_metrics.json", compute(read_json(labels) if labels.is_file() else []))

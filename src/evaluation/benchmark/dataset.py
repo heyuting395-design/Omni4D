@@ -19,7 +19,6 @@ def load_tasks(config):
     if not isinstance(items, list) or not items:
         raise ValueError("Dataset manifest must contain a nonempty case list")
     catalog = read_json(config["catalog"]) if config.get("catalog") else None
-    categories = {video: category for category, ids in catalog["categories"].items() for video in ids} if catalog else {}
     catalog_records = {row["video_id"]: row for row in catalog.get("videos", [])} if catalog else {}
     tasks, ids, groups, videos = [], set(), {}, {}
     used_videos = set()
@@ -27,12 +26,11 @@ def load_tasks(config):
         task = dict(item)
         if catalog:
             video_id = task.get("video_id")
-            if video_id not in categories:
+            if video_id not in catalog_records:
                 raise ValueError(f"Video is outside the declared dataset catalog: {video_id}")
             if video_id in used_videos:
                 raise ValueError(f"Duplicate catalog video: {video_id}")
             used_videos.add(video_id)
-            task["category"] = categories[video_id]
             record = catalog_records.get(video_id, {})
             if record.get("split") and task.get("split") != record["split"]:
                 raise ValueError(f"Split differs from the fixed paper protocol: {video_id}")
@@ -41,8 +39,10 @@ def load_tasks(config):
                     raise ValueError(f"Source group differs from the recorded provenance: {video_id}")
                 task.setdefault("source_group", record["source_group"])
             task.setdefault("id", video_id.replace("/", "_"))
-            category_id, clip_id = video_id.split("/")
-            fields = {"video_id": video_id, "category_id": category_id, "clip_id": clip_id}
+            split, clip_id = video_id.split("/")
+            if split != task.get("split"):
+                raise ValueError(f"Video ID and split disagree: {video_id}")
+            fields = {"video_id": video_id, "split": split, "clip_id": clip_id}
             task.setdefault("video", catalog["layout"]["video"].format(**fields))
             default_annotation = catalog["layout"]["annotation"].format(**fields)
             if resolve(root, default_annotation).is_dir():
@@ -84,8 +84,8 @@ def load_tasks(config):
                 raise ValueError(f"A source or identical video crosses splits: {value}")
             seen[value] = task["split"]
         tasks.append(task)
-    if catalog and config.get("require_full_catalog", True) and used_videos != set(categories):
-        raise ValueError("Split file must assign all catalog videos; missing: " + ", ".join(sorted(set(categories)-used_videos)))
+    if catalog and config.get("require_full_catalog", True) and used_videos != set(catalog_records):
+        raise ValueError("Split file must assign all catalog videos; missing: " + ", ".join(sorted(set(catalog_records)-used_videos)))
     if catalog and catalog.get("evolution_order"):
         actual_order = [task["video_id"] for task in tasks if task["split"] == "train"]
         if actual_order != catalog["evolution_order"]:

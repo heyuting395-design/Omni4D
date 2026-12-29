@@ -55,7 +55,7 @@ def report(run, rows, protocol):
     results.insert(0, row)
     write_csv(run / "scores/paper_rsi.csv", results)
 
-    # Figure 5 uses four fixed sets of ten clips, not source-folder categories.
+    # Figure 5 uses four fixed groups of ten test clips.
     groups = protocol.get("paper_psnr_groups")
     psnr = []
     if groups is not None:

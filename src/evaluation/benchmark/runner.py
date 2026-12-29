@@ -126,7 +126,7 @@ def execute_task(run, protocol, task, version, stage):
     adapter = dreamrsi if protocol["config"]["baseline"]["name"] == "dreamrsi" else four_d_codebench
     result = adapter.run(task, folder, checkpoint, protocol["config"])
     row = {"task_id": task["id"], "source_group": task["source_group"], "kind": task["kind"],
-           "video_id": task.get("video_id", task["id"]), "category": task.get("category", "unspecified"),
+           "video_id": task.get("video_id", task["id"]),
            "evaluation_group": task["evaluation_group"], "split": task["split"], "version": version,
            "method": protocol["config"]["baseline"]["name"], "model": protocol["config"]["model"]["name"],
            "checkpoint_sha256": file_hash(checkpoint / "checkpoint.json"), **result}
