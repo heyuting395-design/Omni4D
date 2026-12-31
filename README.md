@@ -6,16 +6,17 @@
 
 <p align="center">
   <a href="#dataset"><img src="https://img.shields.io/badge/Benchmark-Omni4D--Evolve-2463A6?logo=github&amp;logoColor=white" alt="Benchmark: Omni4D-Evolve"></a>
-  <a href="https://github.com/LuChuhan/Omni4D/"><img src="https://img.shields.io/badge/Method-EAGER4D-16846C?logo=github&amp;logoColor=white" alt="Method: EAGER4D"></a>
-  <img src="https://img.shields.io/badge/arXiv-Coming%20soon-B31B1B?logo=arxiv&amp;logoColor=white" alt="arXiv: Coming soon">
-  <img src="https://img.shields.io/badge/Project%20Page-Coming%20soon-64748B?logo=googlechrome&amp;logoColor=white" alt="Project page: Coming soon">
+  <a href="https://github.com/Lijiaxin0111/EAGER4D"><img src="https://img.shields.io/badge/Method-EAGER4D-16846C?logo=github&amp;logoColor=white" alt="Method: EAGER4D"></a>
+  <img src="https://img.shields.io/badge/Dataset-Coming%20Soon-E8A317?logo=huggingface&amp;logoColor=white" alt="Dataset: Coming Soon on Hugging Face">
+  <img src="https://img.shields.io/badge/arXiv-Coming%20Soon-B31B1B?logo=arxiv&amp;logoColor=white" alt="arXiv: Coming Soon">
+  <a href="https://lijiaxin0111.github.io/Omni4D-ProjectWeb/"><img src="https://img.shields.io/badge/-Project%20Page-64748B?logo=googlechrome&amp;logoColor=white&amp;labelColor=555" alt="Project Page"></a>
 </p>
 
 **Omni4D-Evolve** is a benchmark for studying how agents improve at 4D reconstruction as they encounter new scenes. It comprises 62 monocular videos of complex object interactions. From sparse observations, an agent must reconstruct the 3D scene over time, including fast motions and changes in object state that may occur between sampled frames.
 
 To measure how well experience transfers across scenes, we update the agent’s policy over 22 training videos and evaluate it on the same 40 held-out videos before training and after 7, 15, and 22 videos.
 
-This repository contains the **Omni4D-Evolve benchmark** and two baselines. The [EAGER4D implementation](https://github.com/LuChuhan/Omni4D/) is maintained separately.
+This repository contains the **Omni4D-Evolve benchmark** and two baselines. The [EAGER4D implementation](https://github.com/Lijiaxin0111/EAGER4D) is maintained separately.
 
 | Baseline | Online evolution | Test checkpoints |
 | --- | --- | --- |
@@ -53,6 +54,7 @@ Place `omni4d_dataset/` alongside `Omni4D/`. To use another location, set `OMNI4
 | --- | --- | ---: | ---: |
 | Training | `train/1` – `train/22` | 22 | 106 |
 | Test | `test/1` – `test/40` | 40 | 193 |
+| **Total** | | **62** | **299** |
 
 ```text
 omni4d_dataset/
@@ -172,7 +174,9 @@ src/evaluation/       Scoring, checkpoint comparisons and reports
 thirdparty/           Dependency installer and pinned revisions
 ```
 
-## 📄 Third-party licenses
+## 📄 License
+
+Original Omni4D-Evolve code and documentation are released under the [MIT License](LICENSE). This license does not cover third-party code, datasets, videos, or model weights.
 
 Dream-RSI uses the [Apache License 2.0](https://github.com/google-research/dream-rsi/blob/8ec35bd2538220517ce1bfca4282db21b8c518db/LICENSE). The [4DCodeBench revision used here](https://github.com/4DCodeBench/4DCodeBench/tree/6c466be34107d7f388f30f97bf059b68ba1a21b0) has no top-level license file. Check with the authors before redistributing their code. Datasets and model weights may have separate terms.
 
