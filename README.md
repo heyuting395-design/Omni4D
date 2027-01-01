@@ -28,7 +28,6 @@ This repository contains the **Omni4D-Evolve benchmark** and two baselines. The 
 ### Clone the repository
 
 ```bash
-git clone https://github.com/heyuting395-design/Omni4D.git
 cd Omni4D
 ```
 
