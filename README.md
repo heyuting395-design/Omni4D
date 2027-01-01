@@ -48,7 +48,7 @@ bash scripts/setup_baselines.sh
 
 ## 🎬 Dataset
 
-Download [Omni4D-Evolve](https://huggingface.co/datasets/AlysonIrene/Omni4D-Evolve) from the repository root. While the dataset is private, sign in with an authorized account using `hf auth login`.
+Download the Omni4D-Evolve dataset from the Hugging Face repository. While the dataset is private, sign in with an authorized account using `hf auth login`.
 
 ```bash
 hf download AlysonIrene/Omni4D-Evolve --repo-type dataset --local-dir ../omni4d_dataset
@@ -192,4 +192,4 @@ We thank the [Dream-RSI](https://github.com/google-research/dream-rsi) team for 
 
 ## 📬 Contact
 
-For questions or bug reports, open a [GitHub issue](https://github.com/heyuting395-design/Omni4D/issues).
+For questions or bug reports, open an issue in this repository.
