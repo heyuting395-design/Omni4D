@@ -7,7 +7,7 @@
 <p align="center">
   <a href="#dataset"><img src="https://img.shields.io/badge/Benchmark-Omni4D--Evolve-2463A6?logo=github&amp;logoColor=white" alt="Benchmark: Omni4D-Evolve"></a>
   <a href="https://github.com/Lijiaxin0111/EAGER4D"><img src="https://img.shields.io/badge/Method-EAGER4D-16846C?logo=github&amp;logoColor=white" alt="Method: EAGER4D"></a>
-  <img src="https://img.shields.io/badge/Dataset-Coming%20Soon-E8A317?logo=huggingface&amp;logoColor=white" alt="Dataset: Coming Soon on Hugging Face">
+  <a href="https://huggingface.co/datasets/AlysonIrene/Omni4D-Evolve"><img src="https://img.shields.io/badge/Dataset-Hugging%20Face-E8A317?logo=huggingface&amp;logoColor=white" alt="Dataset on Hugging Face"></a>
   <img src="https://img.shields.io/badge/arXiv-Coming%20Soon-B31B1B?logo=arxiv&amp;logoColor=white" alt="arXiv: Coming Soon">
   <a href="https://lijiaxin0111.github.io/Omni4D-ProjectWeb/"><img src="https://img.shields.io/badge/-Project%20Page-64748B?logo=googlechrome&amp;logoColor=white&amp;labelColor=555" alt="Project Page"></a>
 </p>
@@ -48,7 +48,13 @@ bash scripts/setup_baselines.sh
 
 ## 🎬 Dataset
 
-Place `omni4d_dataset/` alongside `Omni4D/`. To use another location, set `OMNI4D_DATA_ROOT` to the dataset directory.
+Download [Omni4D-Evolve](https://huggingface.co/datasets/AlysonIrene/Omni4D-Evolve) from the repository root. While the dataset is private, sign in with an authorized account using `hf auth login`.
+
+```bash
+hf download AlysonIrene/Omni4D-Evolve --repo-type dataset --local-dir ../omni4d_dataset
+```
+
+For a different location, set `OMNI4D_DATA_ROOT` to the dataset directory.
 
 | Split | Scene IDs | Videos | Scored questions |
 | --- | --- | ---: | ---: |
